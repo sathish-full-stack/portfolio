@@ -10,14 +10,41 @@ import ExpertiseSection from "./components/ExpertiseSection";
 import ContactSection from "./components/ContactSection";
 import "./index.css";
 
-const SECTION_IDS = ["hero", "skills", "experience", "projects", "expertise", "contact"];
+function ScrollProgress() {
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const el = document.documentElement;
+          const scrolled = el.scrollTop || document.body.scrollTop;
+          const max = el.scrollHeight - el.clientHeight;
+          const newPct = max > 0 ? (scrolled / max) * 100 : 0;
+          setPct((prev) => (Math.abs(prev - newPct) > 0.2 ? newPct : prev));
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return <div className="scroll-progress-bar" style={{ width: `${pct}%` }} aria-hidden="true" />;
+}
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
   const [activeSection, setActiveSection] = useState("hero");
-  const sectionRefs = useRef({});
 
-  // Apply theme on <html>
+  // Individual section refs (avoids accessing ref during render)
+  const heroRef = useRef(null);
+  const skillsRef = useRef(null);
+  const expRef = useRef(null);
+  const projRef = useRef(null);
+  const expertiseRef = useRef(null);
+  const contactRef = useRef(null);
+
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
@@ -27,8 +54,8 @@ export default function App() {
     setTheme((t) => (t === "dark" ? "light" : "dark"));
   }, []);
 
-  // Intersection observer for reveal + active nav
   useEffect(() => {
+    const sections = [heroRef, skillsRef, expRef, projRef, expertiseRef, contactRef];
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -40,20 +67,15 @@ export default function App() {
       },
       { threshold: 0.12 }
     );
-
-    Object.values(sectionRefs.current).forEach((el) => {
-      if (el) io.observe(el);
+    sections.forEach((r) => {
+      if (r.current) io.observe(r.current);
     });
-
     return () => io.disconnect();
   }, []);
 
-  const refFor = (id) => (el) => {
-    sectionRefs.current[id] = el;
-  };
-
   return (
     <>
+      <ScrollProgress />
       <ParticleCanvas />
       <CursorGlow />
 
@@ -64,18 +86,18 @@ export default function App() {
       />
 
       <main>
-        <HeroSection sectionRef={refFor("hero")} />
-        <SkillsSection sectionRef={refFor("skills")} />
-        <ExperienceSection sectionRef={refFor("experience")} />
-        <ProjectsSection sectionRef={refFor("projects")} />
-        <ExpertiseSection sectionRef={refFor("expertise")} />
-        <ContactSection sectionRef={refFor("contact")} />
+        <HeroSection sectionRef={heroRef} />
+        <SkillsSection sectionRef={skillsRef} />
+        <ExperienceSection sectionRef={expRef} />
+        <ProjectsSection sectionRef={projRef} />
+        <ExpertiseSection sectionRef={expertiseRef} />
+        <ContactSection sectionRef={contactRef} />
       </main>
 
       <footer>
         <div className="footer-inner">
           <div className="logo">SATHISH</div>
-          <p>Full Stack Developer · Building systems that scale and heal.</p>
+          <p>Full Stack Developer &mdash; Building systems that scale and heal.</p>
           <p className="footer-copy">&copy; 2024 Sathish P. All rights reserved.</p>
         </div>
       </footer>

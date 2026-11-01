@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
 
 function LinkedinIcon() {
@@ -22,6 +22,16 @@ const NAV_LINKS = [
 
 export default function Header({ theme, onToggleTheme, activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const scrollTo = useCallback((e, href) => {
     e.preventDefault();
@@ -31,7 +41,7 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
   }, []);
 
   return (
-    <header id="site-header">
+    <header id="site-header" className={isScrolled ? "scrolled" : ""}>
       <nav className="nav-inner">
         <div className="logo">SATHISH</div>
 

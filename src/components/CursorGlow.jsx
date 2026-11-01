@@ -5,15 +5,20 @@ export default function CursorGlow() {
   const ringRef = useRef(null);
 
   useEffect(() => {
+    // Disable on touch devices to prevent mobile scroll lag, stutter, and shake
+    const isTouchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (isTouchOnly) return;
+
     const glow = glowRef.current;
     const ring = ringRef.current;
+    if (!glow || !ring) return;
+
     let mouseX = 0, mouseY = 0;
     let ticking = false;
 
     const handleMove = (e) => {
-      const source = e.touches ? e.touches[0] : e;
-      mouseX = source.clientX;
-      mouseY = source.clientY;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
       if (!ticking) {
         requestAnimationFrame(update);
         ticking = true;
@@ -35,18 +40,17 @@ export default function CursorGlow() {
       ticking = false;
     };
 
-    const handleTouchEnd = () => { ring.style.opacity = "0"; };
+    const handleMouseLeave = () => {
+      ring.style.opacity = "0";
+      glow.style.opacity = "0";
+    };
 
-    document.addEventListener("mousemove", handleMove);
-    document.addEventListener("touchmove", handleMove, { passive: true });
-    document.addEventListener("touchstart", handleMove, { passive: true });
-    document.addEventListener("touchend", handleTouchEnd, { passive: true });
+    document.addEventListener("mousemove", handleMove, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       document.removeEventListener("mousemove", handleMove);
-      document.removeEventListener("touchmove", handleMove);
-      document.removeEventListener("touchstart", handleMove);
-      document.removeEventListener("touchend", handleTouchEnd);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 
