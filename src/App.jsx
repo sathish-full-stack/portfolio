@@ -30,7 +30,13 @@ function ScrollProgress() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  return <div className="scroll-progress-bar" style={{ width: `${pct}%` }} aria-hidden="true" />;
+  return (
+    <div
+      className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] z-[2000] transition-[width] duration-100 ease-linear shadow-[0_0_10px_var(--accent)]"
+      style={{ width: `${pct}%` }}
+      aria-hidden="true"
+    />
+  );
 }
 
 export default function App() {
@@ -94,11 +100,17 @@ export default function App() {
         <ContactSection sectionRef={contactRef} />
       </main>
 
-      <footer>
-        <div className="footer-inner">
-          <div className="logo">SATHISH</div>
-          <p>Full Stack Developer &mdash; Building systems that scale and heal.</p>
-          <p className="footer-copy">&copy; 2024 Sathish P. All rights reserved.</p>
+      <footer className="py-14 px-8 border-t border-[var(--border)] text-center">
+        <div className="flex flex-col items-center gap-2.5">
+          <div className="font-[var(--mono)] font-extrabold text-[1.15rem] text-[var(--accent)] tracking-[-0.04em]">
+            SATHISH
+          </div>
+          <p className="text-[var(--text-2)]">
+            Full Stack Developer &mdash; Building systems that scale and heal.
+          </p>
+          <p className="text-[0.78rem] text-[var(--text-2)] font-[var(--mono)]">
+            &copy; 2024 Sathish P. All rights reserved.
+          </p>
         </div>
       </footer>
     </>

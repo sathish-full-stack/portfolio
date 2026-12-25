@@ -1,200 +1,154 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback } from "react";
 import { DATA } from "../data";
-import { Folders } from "lucide-react";
+import IceCoreCanvas from "./IceCoreCanvas";
+import { Folders, CheckCircle2, Cpu } from "lucide-react";
 
 const PROJECTS = DATA.projects;
 const TOTAL = PROJECTS.length;
 
+function getProjectTickInfo(proj, idx) {
+  const shortTitles = {
+    "Bug Tracking System": "Bug Tracker",
+    "Multi-Tenant SaaS Collaboration Platform": "Healthcare SaaS",
+    "Medical Real-Time Diagnostic Web Application": "Medical SaMD",
+    "Attendance & Workforce Management Platform": "Attendance App",
+    "Learning Management Application": "LMS Platform",
+    "Mobile & Web Application Automation Testing": "QA Automation",
+  };
+  const category = proj.type.split(" · ")[0];
+  return {
+    title: shortTitles[proj.title] || proj.title.split(" ").slice(0, 2).join(" "),
+    subtitle: `0${idx + 1} · ${category}`,
+  };
+}
+
 export default function ProjectsSection({ sectionRef }) {
-  const [active, setActive] = useState(0);
-  const touchStartX = useRef(null);
-  const touchStartY = useRef(null);
-  const mouseStartX = useRef(null);
-  const isMouseDown = useRef(false);
-  const lastWheelTime = useRef(0);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeProj = PROJECTS[activeIdx];
+  const typeParts = activeProj.type.split(" · ");
+  const categoryTag = typeParts[0];
+  const subCategory = typeParts.slice(1).join(" · ");
 
-  // Circular rotation: wrapping next & prev (loops from last to first, and first to last)
-  const prev = useCallback(() => {
-    setActive((curr) => (curr - 1 + TOTAL) % TOTAL);
+  const handleKeyDown = useCallback((e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveIdx((prev) => (prev - 1 + TOTAL) % TOTAL);
+    } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveIdx((prev) => (prev + 1) % TOTAL);
+    }
   }, []);
-
-  const next = useCallback(() => {
-    setActive((curr) => (curr + 1) % TOTAL);
-  }, []);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === "ArrowLeft") prev();
-      else if (e.key === "ArrowRight") next();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [prev, next]);
-
-  // Touch swipe with horizontal dominance check
-  const onTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const onTouchEnd = (e) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-    const diffX = e.changedTouches[0].clientX - touchStartX.current;
-    const diffY = e.changedTouches[0].clientY - touchStartY.current;
-
-    // Only rotate when horizontal swipe is clearly dominant over vertical scroll
-    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 35) {
-      if (diffX < 0) next();
-      else prev();
-    }
-    touchStartX.current = null;
-    touchStartY.current = null;
-  };
-
-  const onTouchCancel = () => {
-    touchStartX.current = null;
-    touchStartY.current = null;
-  };
-
-  // Horizontal wheel scroll (trackpad horizontal swipe / shift+wheel)
-  const onWheel = (e) => {
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
-    if (Math.abs(delta) > 20) {
-      const now = Date.now();
-      if (now - lastWheelTime.current > 320) {
-        if (delta > 0) next();
-        else prev();
-        lastWheelTime.current = now;
-      }
-    }
-  };
-
-  // Desktop mouse drag to rotate horizontally
-  const onMouseDown = (e) => {
-    mouseStartX.current = e.clientX;
-    isMouseDown.current = true;
-  };
-
-  const onMouseUp = (e) => {
-    if (!isMouseDown.current || mouseStartX.current === null) return;
-    const diffX = e.clientX - mouseStartX.current;
-    if (Math.abs(diffX) > 40) {
-      if (diffX < 0) next();
-      else prev();
-    }
-    isMouseDown.current = false;
-    mouseStartX.current = null;
-  };
-
-  const onMouseLeave = () => {
-    isMouseDown.current = false;
-    mouseStartX.current = null;
-  };
 
   return (
-    <section id="projects" className="section" ref={sectionRef}>
-      <div className="proj-header-row">
-        <h2 className="section-title">
-          <Folders /> Featured Projects
-        </h2>
-      </div>
+    <section
+      id="projects"
+      className="section-reveal relative max-w-[1280px] mx-auto py-16 px-4 sm:py-[6.5rem] sm:px-8"
+      ref={sectionRef}
+      onKeyDown={handleKeyDown}
+    >
+      <h2 className="flex items-center gap-3.5 text-[1.85rem] md:text-[2.3rem] tracking-[-0.02em] font-[var(--font-heading)] font-bold mb-9">
+        <Folders className="text-[var(--accent)] w-8 h-8 shrink-0 drop-shadow-[0_0_6px_var(--accent-glow)]" />
+        Featured Projects
+      </h2>
 
-      {/* Rotating 3D Circular Orbit Stage (Scroll/Swipe/Drag horizontally instead of buttons) */}
-      <div
-        className="proj-circ-orbit-stage"
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-        onTouchCancel={onTouchCancel}
-        onWheel={onWheel}
-        onMouseDown={onMouseDown}
-        onMouseMove={(e) => {
-          if (isMouseDown.current) e.preventDefault();
-        }}
-        onMouseUp={onMouseUp}
-        onMouseLeave={onMouseLeave}
-      >
-        <div className="proj-circ-cylinder">
-          {PROJECTS.map((proj, idx) => {
-            // Infinite circular rotation offset: if reach next, first is shown (5 -> 0, 0 -> 5)
-            let offset = idx - active;
-            if (offset > TOTAL / 2) offset -= TOTAL;
-            if (offset < -TOTAL / 2) offset += TOTAL;
-
-            const isActive = offset === 0;
-
-            let posClass = "card-pos-hidden";
-            if (offset === 0) posClass = "card-pos-0";
-            else if (offset === 1) posClass = "card-pos-1";
-            else if (offset === -1) posClass = "card-pos-neg-1";
-            else if (offset === 2) posClass = "card-pos-2";
-            else if (offset === -2) posClass = "card-pos-neg-2";
-
-            const typeParts = proj.type.split(" · ");
-            const categoryTag = typeParts[0];
-            const subCategory = typeParts.slice(1).join(" · ");
-
-            return (
-              <div
-                key={proj.title}
-                className={`proj-circ-card ${posClass} ${isActive ? "card-center-active" : "card-orbit-side"}`}
-                onClick={() => {
-                  if (!isActive) setActive(idx);
-                }}
-                aria-label={isActive ? proj.title : `Rotate to ${proj.title}`}
-              >
-                {/* Fixed Card Header */}
-                <div className="proj-card-header">
-                  <div className="proj-card-top-tags">
-                    <span className="proj-category-pill">{categoryTag}</span>
-                    {subCategory && (
-                      <span className="proj-subcategory-tag">{subCategory}</span>
-                    )}
-                  </div>
-                  <h3 className="proj-circ-name">{proj.title}</h3>
-                </div>
-
-                {/* Standard Height Scrollable Inner Body */}
-                <div className="proj-circ-scroll-body">
-                  <p className="proj-circ-summary">{proj.overview}</p>
-
-                  <ul className="proj-circ-highlights">
-                    {proj.tasks.map((task, tIdx) => (
-                      <li key={tIdx} className="proj-circ-highlight-item">
-                        <span className="proj-bullet-arrow">▸</span>
-                        <span>{task}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="proj-circ-chips">
-                    {proj.stack.map((item) => (
-                      <span key={item} className="exp-tech-chip">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+      <div className="max-w-[1180px] mx-auto grid grid-cols-1 min-[961px]:grid-cols-[minmax(300px,0.82fr)_minmax(0,1.18fr)] gap-8 min-[961px]:gap-12 items-center">
+        {/* Left Column: 3D Floating Project Layers Stack */}
+        <div className="flex justify-center items-center w-full">
+          <IceCoreCanvas
+            items={PROJECTS}
+            activeIdx={activeIdx}
+            onSelect={setActiveIdx}
+            getTickInfo={getProjectTickInfo}
+            topLabel={null}
+            bottomLabel={null}
+            ariaLabel="Featured projects layers"
+            idPrefix="proj"
+          />
         </div>
-      </div>
 
-      {/* Pagination Dial Indicators (Dots show position and jump on click) */}
-      <div className="proj-circ-controls-row">
-        <div className="proj-circular-dial">
-          {PROJECTS.map((p, i) => (
-            <button
-              key={p.title}
-              type="button"
-              className={`proj-dial-dot ${i === active ? "dial-dot--active" : ""}`}
-              onClick={() => setActive(i)}
-              aria-label={`Go to project 0${i + 1}`}
-            >
-              <span className="dial-dot-inner" />
-            </button>
-          ))}
+        {/* Right Column: Active Project Details */}
+        <div className="flex flex-col gap-5 min-w-0">
+          <article
+            key={activeIdx}
+            id={`proj-panel-${activeIdx}`}
+            role="tabpanel"
+            aria-labelledby={`proj-tab-${activeIdx}`}
+            className={`ice-panel-anim ice-layer-tone-${activeIdx % 6} relative bg-[var(--card)] border border-[var(--border)] rounded-[14px] md:rounded-[18px] p-5 sm:p-6 md:py-8 md:px-9 flex flex-col gap-5 shadow-[0_20px_60px_rgba(0,0,0,0.28),0_0_36px_var(--accent-glow)] overflow-hidden`}
+            style={{ animation: "icePanelIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both" }}
+          >
+            <div
+              className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--layer-color)] to-[var(--accent2)]"
+              aria-hidden="true"
+            />
+
+            <header className="flex flex-col gap-2">
+              <div className="inline-flex items-center gap-2 font-[var(--mono)] text-[0.68rem] font-bold tracking-[0.08em] text-[var(--layer-color)] uppercase">
+                <span className="w-[7px] h-[7px] rounded-full bg-[var(--layer-color)] shadow-[0_0_10px_var(--layer-color)]" />
+                <span>
+                  PROJECT 0{activeIdx + 1} &middot; {categoryTag}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="font-[var(--mono)] text-[0.85rem] font-bold text-[var(--accent)]">
+                  {categoryTag}
+                </span>
+                {subCategory && (
+                  <span className="font-[var(--mono)] text-[0.65rem] py-[0.18rem] px-2.5 rounded-full border border-[var(--accent)] text-[var(--accent)] bg-[#7c6eff]/[0.08]">
+                    {subCategory}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="text-[1.18rem] sm:text-[1.45rem] font-bold text-[var(--text)] leading-[1.3] m-0 font-[var(--font-heading)]">
+                {activeProj.icon && (
+                  <span className="mr-2" aria-hidden="true">
+                    {activeProj.icon}
+                  </span>
+                )}
+                {activeProj.title}
+              </h3>
+
+              <p className="text-[0.92rem] text-[var(--text-2)] leading-[1.62] mt-1">
+                {activeProj.overview}
+              </p>
+            </header>
+
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center gap-2 font-[var(--mono)] text-[0.78rem] font-semibold text-[var(--text-2)]">
+                <CheckCircle2 size={14} className="text-[var(--accent)]" /> Key Deliverables & Architecture:
+              </div>
+              <ul className="list-none flex flex-col gap-2.5">
+                {activeProj.tasks.map((task, tIdx) => (
+                  <li
+                    key={tIdx}
+                    className="flex items-start gap-2.5 text-[0.83rem] sm:text-[0.9rem] text-[var(--text-2)] leading-[1.62]"
+                  >
+                    <CheckCircle2 size={14} className="text-[var(--accent)] shrink-0 mt-[3px]" />
+                    <span>{task}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {activeProj.stack && (
+              <footer className="flex items-center gap-3 flex-wrap pt-4 border-t border-dashed border-[var(--border)] mt-auto">
+                <span className="inline-flex items-center gap-1.5 font-[var(--mono)] text-[0.72rem] text-[var(--text-2)]">
+                  <Cpu size={13} /> Tech Stack:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeProj.stack.map((item) => (
+                    <span
+                      key={item}
+                      className="font-[var(--mono)] text-[0.7rem] py-[0.22rem] px-2.5 rounded bg-[#7c6eff]/10 border border-[#7c6eff]/20 text-[var(--accent)] transition-all duration-200 hover:bg-[#7c6eff]/[0.22] hover:border-[var(--accent)] hover:-translate-y-0.5"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </footer>
+            )}
+          </article>
         </div>
       </div>
     </section>

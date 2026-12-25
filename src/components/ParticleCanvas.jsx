@@ -77,5 +77,11 @@ export default function ParticleCanvas() {
     };
   }, []);
 
-  return <canvas id="particle-canvas" ref={canvasRef} />;
+  return (
+    <canvas
+      id="particle-canvas"
+      ref={canvasRef}
+      className="fixed inset-0 -z-20 pointer-events-none"
+    />
+  );
 }

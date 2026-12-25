@@ -40,31 +40,48 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
     if (target) target.scrollIntoView({ behavior: "smooth" });
   }, []);
 
-  return (
-    <header id="site-header" className={isScrolled ? "scrolled" : ""}>
-      <nav className="nav-inner">
-        <div className="logo">SATHISH</div>
+  const ctrlBtn =
+    "w-9 h-9 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--text)] flex items-center justify-center backdrop-blur-md transition-all duration-300 cursor-pointer text-xs font-[var(--mono)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_0_12px_rgba(124,110,255,0.3)]";
 
-        <ul className="nav-links">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={activeSection === link.href.slice(1) ? "active" : ""}
-                onClick={(e) => scrollTo(e, link.href)}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+  return (
+    <header
+      id="site-header"
+      className={`fixed top-0 left-0 w-full z-[1000] transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#07050f]/88 light:bg-[#faf9ff]/92 backdrop-blur-lg border-b border-[var(--border)] shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
+          : ""
+      }`}
+    >
+      <nav className="max-w-[1280px] mx-auto px-8 py-5 flex items-center justify-between">
+        <div className="font-[var(--mono)] font-extrabold text-[1.35rem] text-[var(--accent)] tracking-[-0.04em] flex items-center">
+          SATHISH
+        </div>
+
+        <ul className="hidden md:flex list-none gap-10">
+          {NAV_LINKS.map((link) => {
+            const active = activeSection === link.href.slice(1);
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`nav-link-item relative pb-1 text-[0.825rem] font-medium font-[var(--mono)] transition-colors duration-200 hover:text-[var(--accent)] ${
+                    active ? "active text-[var(--accent)]" : "text-[var(--text-2)]"
+                  }`}
+                  onClick={(e) => scrollTo(e, link.href)}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="nav-controls">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href="https://www.linkedin.com/in/sathish-p-a15128255/"
             target="_blank"
             rel="noreferrer"
-            className="theme-btn"
+            className={ctrlBtn}
             aria-label="LinkedIn"
             title="LinkedIn"
           >
@@ -73,7 +90,8 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
 
           <button
             id="theme-toggle"
-            className="theme-btn"
+            type="button"
+            className={ctrlBtn}
             aria-label="Toggle Theme"
             title="Switch Theme"
             onClick={onToggleTheme}
@@ -83,7 +101,8 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
 
           <button
             id="nav-toggle"
-            className="hamburger-btn"
+            type="button"
+            className={`${ctrlBtn} md:hidden`}
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
@@ -93,10 +112,19 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
         </div>
       </nav>
 
-      <ul className={`mobile-menu${menuOpen ? " open" : ""}`} aria-hidden={!menuOpen}>
+      <ul
+        className={`md:hidden list-none flex-col bg-[var(--card)] border-t border-[var(--border)] overflow-hidden transition-all duration-300 ${
+          menuOpen ? "flex max-h-[400px] py-2" : "hidden max-h-0 py-0"
+        }`}
+        aria-hidden={!menuOpen}
+      >
         {NAV_LINKS.map((link) => (
           <li key={link.href}>
-            <a href={link.href} onClick={(e) => scrollTo(e, link.href)}>
+            <a
+              href={link.href}
+              className="block py-3.5 px-8 text-[0.9rem] font-[var(--mono)] text-[var(--text-2)] transition-colors hover:text-[var(--accent)] hover:bg-[#7c6eff]/[0.06]"
+              onClick={(e) => scrollTo(e, link.href)}
+            >
               {link.label}
             </a>
           </li>

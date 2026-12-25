@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 
 export default function CursorGlow() {
   const glowRef = useRef(null);
-  const ringRef = useRef(null);
 
   useEffect(() => {
     // Disable on touch devices to prevent mobile scroll lag, stutter, and shake
@@ -10,8 +9,7 @@ export default function CursorGlow() {
     if (isTouchOnly) return;
 
     const glow = glowRef.current;
-    const ring = ringRef.current;
-    if (!glow || !ring) return;
+    if (!glow) return;
 
     let mouseX = 0, mouseY = 0;
     let ticking = false;
@@ -29,19 +27,10 @@ export default function CursorGlow() {
       glow.style.left = `${mouseX}px`;
       glow.style.top = `${mouseY}px`;
       glow.style.opacity = mouseY < window.innerHeight * 1.2 ? "1" : "0.3";
-
-      ring.style.left = `${mouseX}px`;
-      ring.style.top = `${mouseY}px`;
-      ring.style.opacity = "1";
-
-      const el = document.elementFromPoint(mouseX, mouseY);
-      const isInteractive = el && el.closest("a, button, .flip-card, .skill-chip, input, textarea, label");
-      ring.classList.toggle("over-link", !!isInteractive);
       ticking = false;
     };
 
     const handleMouseLeave = () => {
-      ring.style.opacity = "0";
       glow.style.opacity = "0";
     };
 
@@ -55,9 +44,10 @@ export default function CursorGlow() {
   }, []);
 
   return (
-    <>
-      <div id="glow-effect" ref={glowRef} />
-      <div id="cursor-ring" ref={ringRef} />
-    </>
+    <div
+      id="glow-effect"
+      ref={glowRef}
+      className="fixed w-[50px] h-[50px] rounded-full bg-[var(--accent)] opacity-0 pointer-events-none -translate-x-1/2 -translate-y-1/2 -z-10 blur-[60px] transition-opacity duration-1000 mix-blend-screen"
+    />
   );
 }
