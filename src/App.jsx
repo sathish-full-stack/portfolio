@@ -43,7 +43,6 @@ export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
   const [activeSection, setActiveSection] = useState("hero");
 
-  // Individual section refs (avoids accessing ref during render)
   const heroRef = useRef(null);
   const skillsRef = useRef(null);
   const expRef = useRef(null);
@@ -81,6 +80,16 @@ export default function App() {
 
   return (
     <>
+      {/* Fixed 3D multi-monitor workstation background image */}
+      <div className="fixed inset-0 -z-30 pointer-events-none overflow-hidden" aria-hidden="true">
+        <img
+          src="./desk-3d-bg.jpg"
+          alt=""
+          className="w-full h-full object-cover object-center opacity-[0.60] light:opacity-[0.20]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07050f]/78 via-[#07050f]/70 to-[#07050f]/90 light:from-[#faf9ff]/88 light:via-[#faf9ff]/82 light:to-[#faf9ff]/94" />
+      </div>
+
       <ScrollProgress />
       <ParticleCanvas />
       <CursorGlow />
