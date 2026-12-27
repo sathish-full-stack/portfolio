@@ -109,7 +109,7 @@ export default function App() {
         <ContactSection sectionRef={contactRef} />
       </main>
 
-      <footer className="py-14 px-8 border-t border-[var(--border)] text-center">
+      <footer className="py-10 px-8 border-t border-[var(--border)] text-center">
         <div className="flex flex-col items-center gap-2.5">
           <div className="font-[var(--mono)] font-extrabold text-[1.15rem] text-[var(--accent)] tracking-[-0.04em]">
             SATHISH

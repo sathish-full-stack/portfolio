@@ -42,7 +42,7 @@ export default function ProjectsSection({ sectionRef }) {
   return (
     <section
       id="projects"
-      className="section-reveal relative max-w-[1280px] mx-auto py-16 px-4 sm:py-[6.5rem] sm:px-8"
+      className="section-reveal relative max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8"
       ref={sectionRef}
       onKeyDown={handleKeyDown}
     >

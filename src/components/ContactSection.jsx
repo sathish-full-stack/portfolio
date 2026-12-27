@@ -44,7 +44,7 @@ export default function ContactSection({ sectionRef }) {
   return (
     <section
       id="contact"
-      className="section-reveal max-w-[1280px] mx-auto py-16 px-4 sm:py-[6.5rem] sm:px-8"
+      className="section-reveal max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8"
       ref={sectionRef}
     >
       <h2 className="flex items-center gap-3.5 text-[1.85rem] md:text-[2.3rem] tracking-[-0.02em] font-[var(--font-heading)] font-bold mb-10">
