@@ -522,6 +522,27 @@
   }
 }
 
+@keyframes expertiseCardLand {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--exp-accent, var(--accent)) 55%, transparent), 0 0 28px color-mix(in srgb, var(--exp-accent, var(--accent)) 35%, transparent);
+    border-color: var(--exp-accent, var(--accent));
+  }
+
+  55% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--exp-accent, var(--accent)) 0%, transparent), 0 0 22px color-mix(in srgb, var(--exp-accent, var(--accent)) 22%, transparent);
+    border-color: var(--exp-accent, var(--accent));
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    border-color: var(--border);
+  }
+}
+
+.expertise-card-land {
+  animation: expertiseCardLand 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (hover: none) or (pointer: coarse) {
   #glow-effect {
     display: none !important;
@@ -535,7 +556,8 @@
   .road-popover-anim,
   .ice-panel-anim,
   .neon-dash-flow,
-  .neon-ring-pulse {
+  .neon-ring-pulse,
+  .expertise-card-land {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
