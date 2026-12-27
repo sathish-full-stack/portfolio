@@ -773,6 +773,22 @@
     0 0 0.75rem var(--accent-glow);
 }
 
+/* Hide 3D section headings inside the workstation monitor display */
+.monitor-screen-body .heading-3d-wrap {
+  display: none;
+}
+
+.monitor-screen-body > div > section {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.monitor-screen-body > div > section#hero {
+  min-height: 100%;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
 @media (hover: none) or (pointer: coarse) {
   #glow-effect {
     display: none !important;

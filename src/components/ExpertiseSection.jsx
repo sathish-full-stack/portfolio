@@ -163,16 +163,17 @@ export default function ExpertiseSection({ sectionRef }) {
     if (!gridEl) return undefined;
 
     const measure = () => {
-      const gridRect = gridEl.getBoundingClientRect();
-      const width = gridRect.width || 960;
+      // Use layout offset dimensions so coordinates stay exact inside CSS 3D transforms
+      const width = gridEl.offsetWidth || 960;
+      const height = gridEl.offsetHeight || 520;
       const isMobile = width < 640;
       const isTablet = width >= 640 && width < 1024;
 
       const centerX = width * 0.5;
       // Keep carousel comfortably visible near the upper viewport on stacked mobile layouts
       const centerY = isMobile
-        ? Math.min(gridRect.height * 0.26, 210)
-        : gridRect.height * 0.5 - 12;
+        ? Math.min(height * 0.26, 210)
+        : height * 0.5 - 12;
 
       const rx = isMobile
         ? Math.min(width * 0.28, 108)
@@ -190,9 +191,8 @@ export default function ExpertiseSection({ sectionRef }) {
           offsets.push({ dx: 0, dy: 0 });
           continue;
         }
-        const rect = slot.getBoundingClientRect();
-        const slotCx = rect.left - gridRect.left + rect.width * 0.5;
-        const slotCy = rect.top - gridRect.top + rect.height * 0.5;
+        const slotCx = slot.offsetLeft + slot.offsetWidth * 0.5;
+        const slotCy = slot.offsetTop + slot.offsetHeight * 0.5;
         offsets.push({
           dx: centerX - slotCx,
           dy: centerY - slotCy,

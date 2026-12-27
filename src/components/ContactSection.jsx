@@ -100,13 +100,12 @@ export default function ContactSection({ sectionRef }) {
     const btn = btnRef.current;
     if (!container || !btn) return;
 
-    const cRect = container.getBoundingClientRect();
-    const bRect = btn.getBoundingClientRect();
-    // Recover resting coordinates before current transform offset
-    const restLeft = bRect.left - dodge.x;
-    const restRight = bRect.right - dodge.x;
-    const minX = Math.min(0, cRect.left - restLeft);
-    const maxX = Math.max(0, cRect.right - restRight);
+    const cWidth = container.clientWidth;
+    const bWidth = btn.offsetWidth;
+    const restLeft = btn.offsetLeft;
+    const restRight = restLeft + bWidth;
+    const minX = Math.min(0, -restLeft);
+    const maxX = Math.max(0, cWidth - restRight);
     const span = maxX - minX;
 
     let nextX = 0;

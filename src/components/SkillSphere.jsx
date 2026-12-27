@@ -218,10 +218,11 @@ export default function SkillSphere({ skills, totalCount, activeLabel }) {
       }
     };
 
-    updateWidth(stageEl.getBoundingClientRect().width);
+    updateWidth(stageEl.clientWidth || stageEl.getBoundingClientRect().width);
 
     if (typeof ResizeObserver === "undefined") {
-      const onResize = () => updateWidth(stageEl.getBoundingClientRect().width);
+      const onResize = () =>
+        updateWidth(stageEl.clientWidth || stageEl.getBoundingClientRect().width);
       window.addEventListener("resize", onResize, { passive: true });
       return () => window.removeEventListener("resize", onResize);
     }
