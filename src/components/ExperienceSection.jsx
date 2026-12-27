@@ -5,64 +5,246 @@ import {
   Calendar,
   Clock,
   CheckCircle2,
-  Cpu,
 } from "lucide-react";
 
-// Chronological order: starting year first (2023 -> 2025 -> 2026)
+// Chronological order: starting year first -> current/newest last
 const EXPS = [...DATA.experience].reverse();
 
-// Road scene logical coordinate space (1:1 aspect ratio locked via CSS)
+// Road scene logical width (height adapts dynamically to entry count)
 const VB_W = 1100;
-const VB_H = 440;
 
-// Exact spline anchor points for the winding perspective S-curve road
-// Pin feet sit directly on waypoints [2], [5], [8] (0px drift at any viewport width)
-const ROAD_POINTS = [
-  { x: -10, y: 418 },
-  { x: 110, y: 404 },
-  { x: 255, y: 374 }, // Pin 2: 2026 – Now (foreground left)
-  { x: 465, y: 326 },
-  { x: 645, y: 274 },
-  { x: 545, y: 224 }, // Pin 1: 2025 – 2026 (middle curve)
-  { x: 485, y: 174 },
-  { x: 685, y: 138 },
-  { x: 835, y: 114 }, // Pin 0: 2023 – 2025 (top-right)
-  { x: 985, y: 88 },
-  { x: 1090, y: 68 },
-];
+// Dynamically generate winding perspective road waypoints, pin placements,
+// and desktop popover coordinates for any number of experience entries.
+function buildRoadLayout(count) {
+  if (count <= 0) {
+    return { vbH: 320, wrapperPb: "", roadPoints: [], pins: [] };
+  }
 
-// Each desktop popover sits right next to its clicked pin (24–46px gap) at a uniform
-// h-[22rem] (352px) height inside the padded wrapper (road 472px + pb 11rem = 648px),
-// keeping all 3 pins and captions unobstructed and clear of the Projects section below.
-const PIN_CONFIG = [
-  {
-    pointIdx: 8,
-    scale: 0.78,
-    labelSide: "left",
-    popoverPos: "min-[1150px]:right-[2%] min-[1150px]:top-[10.5rem] min-[1150px]:left-auto min-[1150px]:bottom-auto",
-    arrowStyle: { left: "41%" },
-    arrowDir: "dir-up",
-  },
-  {
-    pointIdx: 5,
-    scale: 0.94,
-    labelSide: "left",
-    popoverPos: "min-[1150px]:left-[56%] min-[1150px]:top-[10.5rem] min-[1150px]:right-auto min-[1150px]:bottom-auto",
-    arrowStyle: { top: "16%" },
-    arrowDir: "dir-left",
-  },
-  {
-    pointIdx: 2,
-    scale: 1.1,
-    labelSide: "left",
-    popoverPos: "min-[1150px]:left-[30%] min-[1150px]:top-[18rem] min-[1150px]:right-auto min-[1150px]:bottom-auto",
-    arrowStyle: { top: "32%" },
-    arrowDir: "dir-left",
-  },
-];
+  // Single experience: gentle scenic sweep with centered foreground pin
+  if (count === 1) {
+    const roadPoints = [
+      { x: -10, y: 295 },
+      { x: 220, y: 268 },
+      { x: 550, y: 242 },
+      { x: 860, y: 184 },
+      { x: 1110, y: 120 },
+    ];
+    return {
+      vbH: 320,
+      wrapperPb: "min-[1150px]:pb-16",
+      roadPoints,
+      pins: [
+        {
+          pointIdx: 2,
+          scale: 1.08,
+          labelSide: "left",
+          arrowDir: "dir-left",
+          arrowStyle: { top: "30%" },
+          popVars: { "--pop-left": "57%", "--pop-top": "1.25rem" },
+        },
+      ],
+    };
+  }
 
-// Sample a smooth Catmull-Rom spline and extrude a perspective-tapered road polygon
-function buildTaperedRoadPath(pts, samplesPerSeg = 14) {
+  // Two experiences: clean sweeping diagonal S-curve
+  if (count === 2) {
+    const roadPoints = [
+      { x: -10, y: 368 },
+      { x: 130, y: 348 },
+      { x: 280, y: 318 }, // k=0 (newest / foreground left)
+      { x: 550, y: 256 },
+      { x: 790, y: 174 }, // k=1 (oldest / top-right)
+      { x: 960, y: 126 },
+      { x: 1105, y: 92 },
+    ];
+    return {
+      vbH: 390,
+      wrapperPb: "min-[1150px]:pb-24",
+      roadPoints,
+      pins: [
+        // idx 0 = oldest
+        {
+          pointIdx: 4,
+          scale: 0.84,
+          labelSide: "left",
+          arrowDir: "dir-right",
+          arrowStyle: { top: "24%" },
+          popVars: { "--pop-right": "33%", "--pop-top": "1.75rem" },
+        },
+        // idx 1 = newest
+        {
+          pointIdx: 2,
+          scale: 1.06,
+          labelSide: "right",
+          arrowDir: "dir-left",
+          arrowStyle: { top: "38%" },
+          popVars: { "--pop-left": "32%", "--pop-top": "6.5rem" },
+        },
+      ],
+    };
+  }
+
+  // Three experiences: exact original classic S-curve composition
+  if (count === 3) {
+    const roadPoints = [
+      { x: -10, y: 418 },
+      { x: 110, y: 404 },
+      { x: 255, y: 374 }, // Pin 2: newest (foreground left)
+      { x: 465, y: 326 },
+      { x: 645, y: 274 },
+      { x: 545, y: 224 }, // Pin 1: middle curve
+      { x: 485, y: 174 },
+      { x: 685, y: 138 },
+      { x: 835, y: 114 }, // Pin 0: oldest (top-right)
+      { x: 985, y: 88 },
+      { x: 1090, y: 68 },
+    ];
+    return {
+      vbH: 440,
+      wrapperPb: "min-[1150px]:pb-[11rem]",
+      roadPoints,
+      pins: [
+        {
+          pointIdx: 8,
+          scale: 0.78,
+          labelSide: "left",
+          arrowDir: "dir-up",
+          arrowStyle: { left: "41%" },
+          popVars: { "--pop-right": "2%", "--pop-top": "10.5rem" },
+        },
+        {
+          pointIdx: 5,
+          scale: 0.94,
+          labelSide: "left",
+          arrowDir: "dir-left",
+          arrowStyle: { top: "16%" },
+          popVars: { "--pop-left": "56%", "--pop-top": "10.5rem" },
+        },
+        {
+          pointIdx: 2,
+          scale: 1.1,
+          labelSide: "left",
+          arrowDir: "dir-left",
+          arrowStyle: { top: "32%" },
+          popVars: { "--pop-left": "30%", "--pop-top": "18rem" },
+        },
+      ],
+    };
+  }
+
+  // Four or more experiences: dynamic winding perspective serpentine S-curve
+  // Road climbs from foreground bottom-left (k=0, newest) to horizon (k=count-1, oldest)
+  const yStepBase = Math.max(96, 126 - Math.max(0, count - 4) * 4);
+  const yBottomPad = 62;
+  const yTopPad = 128; // Keeps the smallest/topmost pin completely unclipped
+  const vbH = Math.round(yTopPad + (count - 1) * yStepBase + yBottomPad);
+  const yStart = vbH - yBottomPad;
+  const ySpan = yStart - yTopPad;
+
+  const anchors = [];
+  for (let k = 0; k < count; k++) {
+    const t = k / (count - 1); // 0 = foreground/newest, 1 = horizon/oldest
+    // Slight perspective foreshortening so lower switchbacks feel taller
+    const y = yStart - ySpan * Math.pow(t, 0.9);
+    const isLeft = k % 2 === 0;
+    // Perspective convergence: foreground pins sit wider apart, horizon narrows smoothly
+    const edgeInset = 225 + t * 85;
+    const x = isLeft ? edgeInset : VB_W - edgeInset;
+    const scale = Number((1.06 - t * 0.32).toFixed(2)); // 1.06 front -> 0.74 far
+    anchors.push({ x, y, scale, isLeft, t });
+  }
+
+  const roadPoints = [];
+  const pinPointIndices = new Array(count);
+
+  // Entry segment sweeping in from off-screen bottom-left
+  roadPoints.push({ x: -16, y: Math.min(vbH + 4, anchors[0].y + 42) });
+  roadPoints.push({ x: anchors[0].x * 0.48, y: anchors[0].y + 22 });
+
+  for (let k = 0; k < count; k++) {
+    pinPointIndices[k] = roadPoints.length;
+    roadPoints.push({ x: anchors[k].x, y: anchors[k].y });
+
+    if (k < count - 1) {
+      const a = anchors[k];
+      const b = anchors[k + 1];
+      const midY = (a.y + b.y) / 2;
+      const midX = (a.x + b.x) / 2;
+
+      // For pins after the first, push a smooth outer hairpin apex beyond the pin
+      // so the road rounds each curve naturally without sharp cusps.
+      if (k > 0) {
+        const apexDir = a.isLeft ? -1 : 1;
+        const apexX = Math.max(48, Math.min(VB_W - 48, a.x + apexDir * 88));
+        const apexY = a.y + (b.y - a.y) * 0.42;
+        roadPoints.push({ x: apexX, y: apexY });
+      }
+
+      roadPoints.push({ x: midX, y: midY + (k === 0 ? 12 : -4) });
+    }
+  }
+
+  // Exit segment continuing smoothly past the topmost pin toward the horizon
+  const last = anchors[count - 1];
+  const exitDir = last.isLeft ? -1 : 1;
+  roadPoints.push({
+    x: last.x + exitDir * 175,
+    y: Math.max(38, last.y - 34),
+  });
+  roadPoints.push({
+    x: last.x + exitDir * 330,
+    y: Math.max(16, last.y - 62),
+  });
+
+  // Map anchors back into EXPS chronological order (idx 0 = oldest, count-1 = newest)
+  const pins = new Array(count);
+  for (let k = 0; k < count; k++) {
+    const expIdx = count - 1 - k;
+    const a = anchors[k];
+    const pointIdx = pinPointIndices[k];
+    const pinXPct = (a.x / VB_W) * 100;
+    const pinYPct = (a.y / vbH) * 100;
+
+    // Captions and popovers open into the center lane away from the road edges
+    const labelSide = a.isLeft ? "right" : "left";
+    const arrowDir = a.isLeft ? "dir-left" : "dir-right";
+    const pinClearancePct = 5.4 * a.scale + 1.6;
+    const popVars = a.isLeft
+      ? { "--pop-left": `${(pinXPct + pinClearancePct).toFixed(1)}%` }
+      : { "--pop-right": `${(100 - pinXPct + pinClearancePct).toFixed(1)}%` };
+
+    // Clamp popover vertically within the road wrapper so it stays clear of adjacent sections
+    const topTargetPct = Math.max(0, Math.min(100, pinYPct - 12));
+    popVars["--pop-top"] = `clamp(0.5rem, calc(${topTargetPct.toFixed(1)}% - 7rem), calc(100% - 22.5rem))`;
+
+    // Position the directional pointer to match the pin head height
+    const arrowTopPct = a.t < 0.25 ? 56 : a.t > 0.72 ? 20 : 38;
+
+    pins[expIdx] = {
+      pointIdx,
+      scale: a.scale,
+      labelSide,
+      arrowDir,
+      arrowStyle: { top: `${arrowTopPct}%` },
+      popVars,
+    };
+  }
+
+  return { vbH, wrapperPb: "min-[1150px]:pb-8", roadPoints, pins };
+}
+
+// Sample a smooth Catmull-Rom spline and extrude perspective-tapered neon highway geometry
+function buildRoadGeometry(pts, samplesPerSeg = 16) {
+  if (!pts || pts.length < 2) {
+    return {
+      roadPathD: "",
+      glowPathD: "",
+      centerPathD: "",
+      topRailPathD: "",
+      botRailPathD: "",
+    };
+  }
+
   const getPt = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))];
   const spine = [];
 
@@ -94,6 +276,9 @@ function buildTaperedRoadPath(pts, samplesPerSeg = 14) {
 
   const upper = [];
   const lower = [];
+  const glowUpper = [];
+  const glowLower = [];
+  const center = [];
   const total = spine.length - 1;
 
   for (let i = 0; i < spine.length; i++) {
@@ -105,17 +290,27 @@ function buildTaperedRoadPath(pts, samplesPerSeg = 14) {
     const nx = -dy / len;
     const ny = dx / len;
     const u = i / total;
-    const halfW = 22 * Math.pow(1 - u, 1.35) + 2;
+    const halfW = 24 * Math.pow(1 - u, 1.1) + 5;
+    const glowHalfW = halfW + 10 * (1 - u * 0.45);
+
+    center.push(`${spine[i].x.toFixed(1)} ${spine[i].y.toFixed(1)}`);
     upper.push(`${(spine[i].x + nx * halfW).toFixed(1)} ${(spine[i].y + ny * halfW).toFixed(1)}`);
     lower.push(`${(spine[i].x - nx * halfW).toFixed(1)} ${(spine[i].y - ny * halfW).toFixed(1)}`);
+    glowUpper.push(`${(spine[i].x + nx * glowHalfW).toFixed(1)} ${(spine[i].y + ny * glowHalfW).toFixed(1)}`);
+    glowLower.push(`${(spine[i].x - nx * glowHalfW).toFixed(1)} ${(spine[i].y - ny * glowHalfW).toFixed(1)}`);
   }
 
-  const forward = upper.map((p, i) => `${i === 0 ? "M" : "L"} ${p}`).join(" ");
-  const backward = lower
-    .reverse()
-    .map((p) => `L ${p}`)
-    .join(" ");
-  return `${forward} ${backward} Z`;
+  const toLinePath = (arr) => arr.map((p, i) => `${i === 0 ? "M" : "L"} ${p}`).join(" ");
+  const toClosedPath = (top, bot) =>
+    `${toLinePath(top)} ${[...bot].reverse().map((p) => `L ${p}`).join(" ")} Z`;
+
+  return {
+    roadPathD: toClosedPath(upper, lower),
+    glowPathD: toClosedPath(glowUpper, glowLower),
+    centerPathD: toLinePath(center),
+    topRailPathD: toLinePath(upper),
+    botRailPathD: toLinePath(lower),
+  };
 }
 
 function getYearRange(period) {
@@ -234,25 +429,34 @@ function TeardropPinSvg({ startYear, endYear, gradId, isActive }) {
 
 export default function ExperienceSection({ sectionRef }) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const roadPathD = useMemo(() => buildTaperedRoadPath(ROAD_POINTS), []);
+  const layout = useMemo(() => buildRoadLayout(EXPS.length), []);
+  const roadGeo = useMemo(
+    () => buildRoadGeometry(layout.roadPoints),
+    [layout.roadPoints]
+  );
+  const gradX1 = EXPS.length >= 4 ? "50%" : "0%";
+  const gradX2 = EXPS.length >= 4 ? "50%" : "100%";
 
-  const activeExp = activeIdx !== null ? EXPS[activeIdx] : null;
+  const safeActiveIdx =
+    activeIdx !== null && activeIdx >= 0 && activeIdx < EXPS.length
+      ? activeIdx
+      : null;
+  const activeExp = safeActiveIdx !== null ? EXPS[safeActiveIdx] : null;
   const activeRange = activeExp ? getYearRange(activeExp.period) : null;
   const activeCfg =
-    activeIdx !== null
-      ? PIN_CONFIG[activeIdx] ?? PIN_CONFIG[PIN_CONFIG.length - 1]
-      : null;
+    safeActiveIdx !== null ? layout.pins[safeActiveIdx] ?? null : null;
 
   useEffect(() => {
-    if (activeIdx === null) return undefined;
+    if (safeActiveIdx === null) return undefined;
     const onKey = (e) => {
       if (e.key === "Escape") setActiveIdx(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIdx]);
+  }, [safeActiveIdx]);
 
   const handleKeyDown = useCallback((e) => {
+    if (!EXPS.length) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIdx((prev) =>
@@ -266,6 +470,8 @@ export default function ExperienceSection({ sectionRef }) {
     }
   }, []);
 
+  if (!EXPS.length) return null;
+
   return (
     <section
       id="experience"
@@ -278,37 +484,191 @@ export default function ExperienceSection({ sectionRef }) {
         Work Experience
       </h2>
 
-      <div className="relative max-w-[1180px] mx-auto min-[1150px]:pb-[11rem]">
+      <div className={`relative max-w-[1180px] mx-auto ${layout.wrapperPb}`}>
         <div
-          className="road-scene relative w-full aspect-[1100/440] mt-6 min-[861px]:mt-0 overflow-visible z-[1]"
+          className="road-scene relative w-full mt-6 min-[861px]:mt-0 overflow-visible z-[1]"
+          style={{ aspectRatio: `${VB_W} / ${layout.vbH}` }}
           role="tablist"
           aria-label="Work experience timeline"
         >
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none z-0"
-            viewBox={`0 0 ${VB_W} ${VB_H}`}
+            viewBox={`0 0 ${VB_W} ${layout.vbH}`}
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="roadFadeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="var(--road-fill-near)" />
-                <stop offset="60%" stopColor="var(--road-fill-mid)" />
-                <stop offset="100%" stopColor="var(--road-fill-far)" />
+              <filter id="roadNeonBlur" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <filter id="roadRailBlur" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="2.8" />
+              </filter>
+
+              <linearGradient id="roadGlowGrad" x1={gradX1} y1="100%" x2={gradX2} y2="0%">
+                <stop offset="0%" stopColor="var(--road-glow-a)" />
+                <stop offset="52%" stopColor="var(--road-glow-b)" />
+                <stop offset="100%" stopColor="var(--road-glow-c)" />
+              </linearGradient>
+
+              <linearGradient id="roadAsphaltGrad" x1={gradX1} y1="100%" x2={gradX2} y2="0%">
+                <stop offset="0%" stopColor="var(--road-asphalt-near)" />
+                <stop offset="62%" stopColor="var(--road-asphalt-mid)" />
+                <stop offset="100%" stopColor="var(--road-asphalt-far)" />
+              </linearGradient>
+
+              <linearGradient id="roadSheenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--road-sheen-near)" />
+                <stop offset="100%" stopColor="var(--road-sheen-far)" />
+              </linearGradient>
+
+              <linearGradient id="roadRailTopGrad" x1={gradX1} y1="100%" x2={gradX2} y2="0%">
+                <stop offset="0%" stopColor="var(--road-rail-top-a)" />
+                <stop offset="55%" stopColor="var(--road-rail-top-b)" />
+                <stop offset="100%" stopColor="var(--road-rail-top-c)" />
+              </linearGradient>
+
+              <linearGradient id="roadRailBotGrad" x1={gradX1} y1="100%" x2={gradX2} y2="0%">
+                <stop offset="0%" stopColor="var(--road-rail-bot-a)" />
+                <stop offset="55%" stopColor="var(--road-rail-bot-b)" />
+                <stop offset="100%" stopColor="var(--road-rail-bot-c)" />
+              </linearGradient>
+
+              <linearGradient id="roadDashGrad" x1={gradX1} y1="100%" x2={gradX2} y2="0%">
+                <stop offset="0%" stopColor="var(--road-dash-a)" />
+                <stop offset="55%" stopColor="var(--road-dash-b)" />
+                <stop offset="100%" stopColor="var(--road-dash-c)" />
+              </linearGradient>
+
+              <linearGradient id="roadCoreFade" x1={gradX1} y1="100%" x2={gradX2} y2="0%">
+                <stop offset="0%" stopColor="var(--road-rail-core)" stopOpacity="0.9" />
+                <stop offset="70%" stopColor="var(--road-rail-core)" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="var(--road-rail-core)" stopOpacity="0.08" />
               </linearGradient>
             </defs>
-            <path d={roadPathD} fill="url(#roadFadeGrad)" />
+
+            {/* Ambient neon underglow */}
+            <path
+              d={roadGeo.glowPathD}
+              fill="url(#roadGlowGrad)"
+              filter="url(#roadNeonBlur)"
+              opacity="0.7"
+            />
+
+            {/* Dark perspective-tapered asphalt deck + subtle sheen */}
+            <path d={roadGeo.roadPathD} fill="url(#roadAsphaltGrad)" />
+            <path d={roadGeo.roadPathD} fill="url(#roadSheenGrad)" />
+
+            {/* Outer glowing side guardrails */}
+            <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path
+                d={roadGeo.topRailPathD}
+                stroke="url(#roadRailTopGrad)"
+                strokeWidth="5"
+                opacity="0.55"
+                filter="url(#roadRailBlur)"
+              />
+              <path
+                d={roadGeo.botRailPathD}
+                stroke="url(#roadRailBotGrad)"
+                strokeWidth="5"
+                opacity="0.55"
+                filter="url(#roadRailBlur)"
+              />
+              <path
+                d={roadGeo.topRailPathD}
+                stroke="url(#roadRailTopGrad)"
+                strokeWidth="2.4"
+              />
+              <path
+                d={roadGeo.botRailPathD}
+                stroke="url(#roadRailBotGrad)"
+                strokeWidth="2.4"
+              />
+              <path
+                d={roadGeo.topRailPathD}
+                stroke="url(#roadCoreFade)"
+                strokeWidth="0.9"
+              />
+              <path
+                d={roadGeo.botRailPathD}
+                stroke="url(#roadCoreFade)"
+                strokeWidth="0.9"
+              />
+            </g>
+
+            {/* Animated flowing neon center dashes */}
+            <path
+              d={roadGeo.centerPathD}
+              fill="none"
+              stroke="url(#roadDashGrad)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              opacity="0.88"
+              className="neon-dash-flow"
+            />
+
+            {/* Waypoint glowing pads anchored directly beneath each pin foot */}
+            {EXPS.map((exp, idx) => {
+              const cfg = layout.pins[idx];
+              if (!cfg) return null;
+              const pt = layout.roadPoints[cfg.pointIdx];
+              if (!pt) return null;
+              const isActive = idx === safeActiveIdx;
+              const rx = 18 * cfg.scale;
+              const ry = 5.4 * cfg.scale;
+
+              return (
+                <g
+                  key={`pad-${exp.company}-${exp.period}-${idx}`}
+                  className={`road-tone-${idx % 3}`}
+                >
+                  {isActive && (
+                    <ellipse
+                      cx={pt.x}
+                      cy={pt.y}
+                      rx={rx * 1.15}
+                      ry={ry * 1.25}
+                      fill="none"
+                      stroke="var(--pin-c1)"
+                      strokeWidth="2"
+                      className="neon-ring-pulse"
+                    />
+                  )}
+                  <ellipse
+                    cx={pt.x}
+                    cy={pt.y}
+                    rx={rx}
+                    ry={ry}
+                    fill={isActive ? "var(--pin-c1)" : "var(--road-rail-core)"}
+                    fillOpacity={isActive ? 0.36 : 0.16}
+                    stroke={isActive ? "var(--pin-c1)" : "url(#roadDashGrad)"}
+                    strokeWidth={isActive ? 1.8 : 1.1}
+                  />
+                  <ellipse
+                    cx={pt.x}
+                    cy={pt.y}
+                    rx={rx * 0.42}
+                    ry={ry * 0.45}
+                    fill="var(--road-rail-core)"
+                    fillOpacity={isActive ? 0.92 : 0.55}
+                  />
+                </g>
+              );
+            })}
           </svg>
 
-          {/* All 3 Teardrop Pins stay fully visible & clickable at all times */}
+          {/* All Teardrop Pins stay fully visible & clickable at all times */}
           {EXPS.map((exp, idx) => {
-            const cfg = PIN_CONFIG[idx] || PIN_CONFIG[PIN_CONFIG.length - 1];
-            const pt = ROAD_POINTS[cfg.pointIdx];
+            const cfg = layout.pins[idx];
+            if (!cfg) return null;
+            const pt = layout.roadPoints[cfg.pointIdx];
+            if (!pt) return null;
             const range = getYearRange(exp.period);
-            const isActive = idx === activeIdx;
+            const isActive = idx === safeActiveIdx;
 
             return (
               <button
-                key={exp.company + exp.period}
+                key={`${exp.company}-${exp.period}-${idx}`}
                 type="button"
                 role="tab"
                 id={`road-tab-${idx}`}
@@ -320,7 +680,7 @@ export default function ExperienceSection({ sectionRef }) {
                   }`}
                 style={{
                   left: `${(pt.x / VB_W) * 100}%`,
-                  bottom: `${((VB_H - pt.y) / VB_H) * 100}%`,
+                  bottom: `${((layout.vbH - pt.y) / layout.vbH) * 100}%`,
                   "--pin-scale": cfg.scale,
                 }}
                 onClick={() => setActiveIdx((curr) => (curr === idx ? null : idx))}
@@ -355,15 +715,18 @@ export default function ExperienceSection({ sectionRef }) {
           })}
         </div>
 
-        {/* Inline Floating Popover: fixed rem height, sits in open corners on desktop, flows below on mobile */}
+        {/* Inline Floating Popover: fixed rem height, positioned dynamically beside active pin on desktop, flows below on mobile */}
         {activeExp && activeCfg && (
           <article
-            key={activeIdx}
-            id={`road-popover-${activeIdx}`}
+            key={safeActiveIdx}
+            id={`road-popover-${safeActiveIdx}`}
             role="tabpanel"
-            aria-labelledby={`road-tab-${activeIdx}`}
-            className={`road-popover-anim road-tone-${activeIdx % 3} relative mt-3.5 w-full h-[30rem] min-[1150px]:mt-0 min-[1150px]:absolute min-[1150px]:w-[min(410px,37.5%)] min-[1150px]:h-[22rem] ${activeCfg.popoverPos} flex flex-col bg-[var(--card)] border-[1.5px] border-[var(--pin-c1)] rounded-2xl overflow-visible z-[8] shadow-[0_20px_50px_rgba(0,0,0,0.42),0_0_24px_var(--pin-glow)] light:shadow-[0_18px_42px_rgba(30,41,59,0.16),0_0_20px_var(--pin-glow)] backdrop-blur-md`}
-            style={{ animation: "roadPopoverIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both" }}
+            aria-labelledby={`road-tab-${safeActiveIdx}`}
+            className={`road-popover-anim road-popover-pos road-tone-${safeActiveIdx % 3} relative mt-3.5 w-full h-[30rem] min-[1150px]:mt-0 min-[1150px]:absolute min-[1150px]:w-[min(410px,37.5%)] min-[1150px]:h-[22rem] flex flex-col bg-[var(--card)] border-[1.5px] border-[var(--pin-c1)] rounded-2xl overflow-visible z-[8] shadow-[0_20px_50px_rgba(0,0,0,0.42),0_0_24px_var(--pin-glow)] light:shadow-[0_18px_42px_rgba(30,41,59,0.16),0_0_20px_var(--pin-glow)] backdrop-blur-md`}
+            style={{
+              ...activeCfg.popVars,
+              animation: "roadPopoverIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both",
+            }}
           >
             <span
               className={`road-popover-arrow hidden min-[1150px]:block ${activeCfg.arrowDir}`}
