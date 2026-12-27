@@ -43,7 +43,7 @@ export default function ProjectsSection({ sectionRef }) {
   return (
     <section
       id="projects"
-      className="section-reveal relative max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8"
+      className="section-reveal relative max-w-[80rem] mx-auto py-10 px-4 sm:py-14 sm:px-8"
       ref={sectionRef}
       onKeyDown={handleKeyDown}
     >
@@ -54,7 +54,7 @@ export default function ProjectsSection({ sectionRef }) {
         className="mb-9"
       />
 
-      <div className="max-w-[1180px] mx-auto grid grid-cols-1 min-[961px]:grid-cols-[minmax(300px,0.82fr)_minmax(0,1.18fr)] gap-8 min-[961px]:gap-12 items-center">
+      <div className="max-w-[73.75rem] mx-auto grid grid-cols-1 min-[60.0625rem]:grid-cols-[minmax(18.75rem,0.82fr)_minmax(0,1.18fr)] gap-8 min-[60.0625rem]:gap-12 items-center">
         {/* Left Column: 3D Floating Project Layers Stack */}
         <div className="flex justify-center items-center w-full">
           <IceCoreCanvas
@@ -76,17 +76,17 @@ export default function ProjectsSection({ sectionRef }) {
             id={`proj-panel-${activeIdx}`}
             role="tabpanel"
             aria-labelledby={`proj-tab-${activeIdx}`}
-            className={`ice-panel-anim ice-layer-tone-${activeIdx % 6} relative bg-[var(--card)] border border-[var(--border)] rounded-[14px] md:rounded-[18px] p-5 sm:p-6 md:py-8 md:px-9 flex flex-col gap-5 shadow-[0_20px_60px_rgba(0,0,0,0.28),0_0_36px_var(--accent-glow)] overflow-hidden`}
+            className={`ice-panel-anim ice-layer-tone-${activeIdx % 6} relative bg-[var(--card)] border border-[var(--border)] rounded-[0.875rem] md:rounded-[1.125rem] p-5 sm:p-6 md:py-8 md:px-9 flex flex-col gap-5 shadow-[0_1.25rem_3.75rem_rgba(0,0,0,0.28),0_0_2.25rem_var(--accent-glow)] overflow-hidden`}
             style={{ animation: "icePanelIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both" }}
           >
             <div
-              className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--layer-color)] to-[var(--accent2)]"
+              className="absolute top-0 left-0 right-0 h-[0.1875rem] bg-gradient-to-r from-[var(--layer-color)] to-[var(--accent2)]"
               aria-hidden="true"
             />
 
             <header className="flex flex-col gap-2">
               <div className="inline-flex items-center gap-2 font-[var(--mono)] text-[0.68rem] font-bold tracking-[0.08em] text-[var(--layer-color)] uppercase">
-                <span className="w-[7px] h-[7px] rounded-full bg-[var(--layer-color)] shadow-[0_0_10px_var(--layer-color)]" />
+                <span className="w-[0.4375rem] h-[0.4375rem] rounded-full bg-[var(--layer-color)] shadow-[0_0_0.625rem_var(--layer-color)]" />
                 <span>
                   PROJECT 0{activeIdx + 1} &middot; {categoryTag}
                 </span>
@@ -127,7 +127,7 @@ export default function ProjectsSection({ sectionRef }) {
                     key={tIdx}
                     className="flex items-start gap-2.5 text-[0.83rem] sm:text-[0.9rem] text-[var(--text-2)] leading-[1.62]"
                   >
-                    <CheckCircle2 size={14} className="text-[var(--accent)] shrink-0 mt-[3px]" />
+                    <CheckCircle2 size={14} className="text-[var(--accent)] shrink-0 mt-[0.1875rem]" />
                     <span>{task}</span>
                   </li>
                 ))}

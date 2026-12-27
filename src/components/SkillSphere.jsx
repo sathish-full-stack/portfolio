@@ -392,7 +392,7 @@ export default function SkillSphere({ skills, totalCount, activeLabel }) {
         const opacity = 0.24 + Math.pow(depth, 1.35) * 0.76;
         const zIndex = Math.round(depth * 100);
 
-        el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${(x / 16).toFixed(3)}rem, ${(y / 16).toFixed(3)}rem, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(zIndex);
         el.style.setProperty("--depth", depth.toFixed(3));
@@ -580,16 +580,16 @@ export default function SkillSphere({ skills, totalCount, activeLabel }) {
 
   return (
     <div
-      className="relative w-full max-w-[780px] mx-auto overflow-hidden [contain:layout_paint] touch-pan-y select-none cursor-grab active:cursor-grabbing"
+      className="relative w-full max-w-[48.75rem] mx-auto overflow-hidden [contain:layout_paint] touch-pan-y select-none cursor-grab active:cursor-grabbing"
       ref={stageRef}
-      style={{ height: `${height}px` }}
+      style={{ height: `${height / 16}rem` }}
       aria-label={`${activeLabel} skills 3D sphere`}
     >
       <canvas className="absolute inset-0 w-full h-full block pointer-events-none" ref={canvasRef} aria-hidden="true" />
       <ul className="list-none relative z-[1] w-full h-full m-0 p-0" role="list">
         {skills.map((skill, index) => (
           <li
-            className="skill-sphere-item absolute top-1/2 left-1/2 flex flex-col items-center justify-center gap-1 sm:gap-1.5 min-w-[72px] sm:min-w-[88px] max-w-[108px] sm:max-w-[146px] py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-xl sm:rounded-[14px] bg-[var(--card)] border border-[var(--border)] text-[var(--text)] text-center backdrop-blur-sm will-change-[transform,opacity] pointer-events-none"
+            className="skill-sphere-item absolute top-1/2 left-1/2 flex flex-col items-center justify-center gap-1 sm:gap-1.5 min-w-[4.5rem] sm:min-w-[5.5rem] max-w-[6.75rem] sm:max-w-[9.125rem] py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-xl sm:rounded-[0.875rem] bg-[var(--card)] border border-[var(--border)] text-[var(--text)] text-center backdrop-blur-sm will-change-[transform,opacity] pointer-events-none"
             key={`${skill.category}-${skill.name}`}
             ref={(el) => {
               itemRefs.current[index] = el;

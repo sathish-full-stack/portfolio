@@ -211,9 +211,9 @@ export default function ExpertiseSection({ sectionRef }) {
       const orbit = orbitRef.current;
       if (!orbit) return;
       orbit.style.opacity = opacity.toFixed(3);
-      orbit.style.transform = `translate3d(${layout.centerX.toFixed(1)}px, ${(layout.centerY + layout.liftY).toFixed(1)}px, 0) translate(-50%, -50%)`;
-      orbit.style.width = `${(layout.rx * 2.25).toFixed(0)}px`;
-      orbit.style.height = `${(layout.ry * 2.6 + 130).toFixed(0)}px`;
+      orbit.style.transform = `translate3d(${(layout.centerX / 16).toFixed(3)}rem, ${((layout.centerY + layout.liftY) / 16).toFixed(3)}rem, 0) translate(-50%, -50%)`;
+      orbit.style.width = `${((layout.rx * 2.25) / 16).toFixed(3)}rem`;
+      orbit.style.height = `${((layout.ry * 2.6 + 130) / 16).toFixed(3)}rem`;
     };
 
     // Disable CSS transitions on cards while JS drives exact per-frame transforms
@@ -293,13 +293,13 @@ export default function ExpertiseSection({ sectionRef }) {
           // Phase 1: rotating smoothly in front of the section
           const pose = computeRingPose(i, elapsed);
           slot.style.zIndex = String(pose.zIndex);
-          card.style.transform = `translate3d(${pose.x.toFixed(1)}px, ${pose.y.toFixed(1)}px, 0) rotateY(${pose.rotY.toFixed(1)}deg) rotateX(${pose.rotX.toFixed(1)}deg) scale(${pose.scale.toFixed(3)})`;
+          card.style.transform = `translate3d(${(pose.x / 16).toFixed(3)}rem, ${(pose.y / 16).toFixed(3)}rem, 0) rotateY(${pose.rotY.toFixed(1)}deg) rotateX(${pose.rotX.toFixed(1)}deg) scale(${pose.scale.toFixed(3)})`;
           card.style.opacity = pose.opacity.toFixed(3);
           card.style.filter = `brightness(${pose.brightness.toFixed(2)})`;
           card.style.boxShadow =
             pose.depth > 0.72
-              ? `0 22px 48px rgba(0, 0, 0, 0.38), 0 0 28px var(--exp-tint)`
-              : "0 10px 26px rgba(0, 0, 0, 0.22)";
+              ? `0 1.375rem 3rem rgba(0, 0, 0, 0.38), 0 0 1.75rem var(--exp-tint)`
+              : "0 0.625rem 1.625rem rgba(0, 0, 0, 0.22)";
           card.style.borderColor =
             pose.depth > 0.84 ? "var(--exp-accent)" : "";
         } else {
@@ -337,10 +337,10 @@ export default function ExpertiseSection({ sectionRef }) {
             }
           } else {
             slot.style.zIndex = String(zIndex);
-            card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+            card.style.transform = `translate3d(${(x / 16).toFixed(3)}rem, ${(y / 16).toFixed(3)}rem, 0) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
             card.style.opacity = (startPose.opacity + (1 - startPose.opacity) * p).toFixed(3);
             card.style.filter = `brightness(${brightness.toFixed(2)})`;
-            card.style.boxShadow = `0 14px 32px rgba(0, 0, 0, ${(0.28 * (1 - p)).toFixed(2)}), 0 0 24px var(--exp-tint)`;
+            card.style.boxShadow = `0 0.875rem 2rem rgba(0, 0, 0, ${(0.28 * (1 - p)).toFixed(2)}), 0 0 1.5rem var(--exp-tint)`;
             card.style.borderColor = "var(--exp-accent)";
           }
         }
@@ -371,7 +371,7 @@ export default function ExpertiseSection({ sectionRef }) {
   return (
     <section
       id="expertise"
-      className="section-reveal relative max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8 overflow-x-clip"
+      className="section-reveal relative max-w-[80rem] mx-auto py-10 px-4 sm:py-14 sm:px-8 overflow-x-clip"
       ref={sectionRef}
     >
       <SectionHeading
@@ -386,7 +386,7 @@ export default function ExpertiseSection({ sectionRef }) {
         <div
           ref={orbitRef}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 rounded-[50%] border border-[var(--accent)]/35 bg-[radial-gradient(ellipse_at_center,rgba(124,110,255,0.16)_0%,rgba(232,121,249,0.06)_48%,transparent_72%)] shadow-[0_0_60px_var(--accent-glow),inset_0_0_40px_rgba(124,110,255,0.08)] opacity-0 z-[5]"
+          className="pointer-events-none absolute top-0 left-0 rounded-[50%] border border-[var(--accent)]/35 bg-[radial-gradient(ellipse_at_center,rgba(124,110,255,0.16)_0%,rgba(232,121,249,0.06)_48%,transparent_72%)] shadow-[0_0_3.75rem_var(--accent-glow),inset_0_0_2.5rem_rgba(124,110,255,0.08)] opacity-0 z-[5]"
         />
 
         <div
@@ -411,12 +411,12 @@ export default function ExpertiseSection({ sectionRef }) {
                     "--exp-accent": tone.color,
                     "--exp-tint": tone.tint,
                   }}
-                  className="group relative h-full flex flex-col overflow-hidden rounded-[18px] bg-[var(--card)] border border-[var(--border)] p-6 sm:p-7 text-left backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-[var(--exp-accent)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.28),0_0_26px_var(--exp-tint)]"
+                  className="group relative h-full flex flex-col overflow-hidden rounded-[1.125rem] bg-[var(--card)] border border-[var(--border)] p-6 sm:p-7 text-left backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-[var(--exp-accent)] hover:shadow-[0_1.125rem_2.5rem_rgba(0,0,0,0.28),0_0_1.625rem_var(--exp-tint)]"
                 >
                   {/* Accent top bar */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-[0.125rem] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                     style={{
                       background:
                         "linear-gradient(90deg, var(--exp-accent) 0%, transparent 90%)",
@@ -436,7 +436,7 @@ export default function ExpertiseSection({ sectionRef }) {
                   {/* Top row: Icon badge */}
                   <div className="relative flex items-start mb-5">
                     <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:shadow-[0_0_20px_var(--exp-tint)]"
+                      className="w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:shadow-[0_0_1.25rem_var(--exp-tint)]"
                       style={{
                         backgroundColor: "var(--exp-tint)",
                         borderColor:

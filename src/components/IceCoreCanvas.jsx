@@ -333,8 +333,8 @@ export default function IceCoreCanvas({
       const w = container.clientWidth || 340;
       const h = container.clientHeight || 460;
       renderer.setSize(w, h, false);
-      renderer.domElement.style.width = `${w}px`;
-      renderer.domElement.style.height = `${h}px`;
+      renderer.domElement.style.width = `${w / 16}rem`;
+      renderer.domElement.style.height = `${h / 16}rem`;
       camera.aspect = w / h;
       camera.position.z = w < 300 ? 11.2 : 10.2;
       camera.updateProjectionMatrix();
@@ -505,18 +505,18 @@ export default function IceCoreCanvas({
 
   return (
     <div
-      className={`ice-core-glow relative w-full flex items-center justify-center max-w-[320px] sm:max-w-[360px] min-[961px]:max-w-[420px] h-[28rem] sm:h-[32rem] ${
-        isDense ? "min-[961px]:h-[42.5rem]" : "min-[961px]:h-[38.75rem]"
+      className={`ice-core-glow relative w-full flex items-center justify-center max-w-[20rem] sm:max-w-[22.5rem] min-[60.0625rem]:max-w-[26.25rem] h-[28rem] sm:h-[32rem] ${
+        isDense ? "min-[60.0625rem]:h-[42.5rem]" : "min-[60.0625rem]:h-[38.75rem]"
       }`}
     >
       {/* Crisp Top Chronology Anchor */}
       {topLabel && (
         <div
-          className="absolute left-1/2 -translate-y-1/2 [transform:translate(calc(-50%-82px),-50%)] sm:[transform:translate(calc(-50%-92px),-50%)] min-[961px]:[transform:translate(calc(-50%-110px),-50%)] inline-flex items-center gap-1.5 font-[var(--mono)] text-[0.6rem] sm:text-[0.66rem] font-bold tracking-[0.08em] text-[var(--text-2)] pointer-events-none whitespace-nowrap z-[2]"
+          className="absolute left-1/2 -translate-y-1/2 [transform:translate(calc(-50%-5.125rem),-50%)] sm:[transform:translate(calc(-50%-5.75rem),-50%)] min-[60.0625rem]:[transform:translate(calc(-50%-6.875rem),-50%)] inline-flex items-center gap-1.5 font-[var(--mono)] text-[0.6rem] sm:text-[0.66rem] font-bold tracking-[0.08em] text-[var(--text-2)] pointer-events-none whitespace-nowrap z-[2]"
           style={{ top: `${labelYs.top}%` }}
           aria-hidden="true"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_0.5rem_rgba(56,189,248,0.8)]" />
           <span>{topLabel}</span>
         </div>
       )}
@@ -530,7 +530,7 @@ export default function IceCoreCanvas({
         />
       ) : (
         <div
-          className="w-[140px] h-[360px] rounded-[22px] border border-[#38bdf8]/45 bg-gradient-to-b from-[#38bdf8]/25 via-[#8b5cf6]/22 to-[#e879f9]/20 flex flex-col overflow-hidden z-[1]"
+          className="w-[8.75rem] h-[22.5rem] rounded-[1.375rem] border border-[#38bdf8]/45 bg-gradient-to-b from-[#38bdf8]/25 via-[#8b5cf6]/22 to-[#e879f9]/20 flex flex-col overflow-hidden z-[1]"
           aria-hidden="true"
         >
           {list.map((item, idx) => {
@@ -566,18 +566,18 @@ export default function IceCoreCanvas({
               id={`${idPrefix}-tab-${idx}`}
               aria-selected={isActive}
               aria-controls={`${idPrefix}-panel-${idx}`}
-              className={`ice-layer-tone-${idx % 6} absolute left-[calc(50%+42px)] sm:left-[calc(50%+48px)] min-[961px]:left-[calc(50%+58px)] inline-flex items-center gap-2 py-1.5 pr-2.5 pl-0 rounded-lg pointer-events-auto text-left cursor-pointer transition-all duration-200 ${
+              className={`ice-layer-tone-${idx % 6} absolute left-[calc(50%+2.625rem)] sm:left-[calc(50%+3rem)] min-[60.0625rem]:left-[calc(50%+3.625rem)] inline-flex items-center gap-2 py-1.5 pr-2.5 pl-0 rounded-lg pointer-events-auto text-left cursor-pointer transition-all duration-200 ${
                 isActive
-                  ? "opacity-100 [transform:translate(18px,-50%)]"
+                  ? "opacity-100 [transform:translate(1.125rem,-50%)]"
                   : "opacity-70 -translate-y-1/2"
               }`}
               style={{ top: `${yPct}%` }}
               onClick={() => onSelect(idx)}
             >
               <span
-                className={`ice-tick-line h-[1.5px] rounded-sm transition-all duration-200 ${
+                className={`ice-tick-line h-[0.09375rem] rounded-sm transition-all duration-200 ${
                   isActive
-                    ? "w-6 sm:w-[34px] bg-[var(--layer-color)] shadow-[0_0_10px_var(--layer-color)]"
+                    ? "w-6 sm:w-[2.125rem] bg-[var(--layer-color)] shadow-[0_0_0.625rem_var(--layer-color)]"
                     : "w-4 sm:w-6 bg-[var(--border)]"
                 }`}
                 aria-hidden="true"
@@ -607,11 +607,11 @@ export default function IceCoreCanvas({
 
       {bottomLabel && (
         <div
-          className="absolute left-1/2 -translate-y-1/2 [transform:translate(calc(-50%-82px),-50%)] sm:[transform:translate(calc(-50%-92px),-50%)] min-[961px]:[transform:translate(calc(-50%-110px),-50%)] inline-flex items-center gap-1.5 font-[var(--mono)] text-[0.6rem] sm:text-[0.66rem] font-bold tracking-[0.08em] text-[var(--text-2)] pointer-events-none whitespace-nowrap z-[2]"
+          className="absolute left-1/2 -translate-y-1/2 [transform:translate(calc(-50%-5.125rem),-50%)] sm:[transform:translate(calc(-50%-5.75rem),-50%)] min-[60.0625rem]:[transform:translate(calc(-50%-6.875rem),-50%)] inline-flex items-center gap-1.5 font-[var(--mono)] text-[0.6rem] sm:text-[0.66rem] font-bold tracking-[0.08em] text-[var(--text-2)] pointer-events-none whitespace-nowrap z-[2]"
           style={{ top: `${labelYs.bottom}%` }}
           aria-hidden="true"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent2)] shadow-[0_0_8px_var(--accent2)]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent2)] shadow-[0_0_0.5rem_var(--accent2)]" />
           <span>{bottomLabel}</span>
         </div>
       )}

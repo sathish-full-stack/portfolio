@@ -30,12 +30,12 @@ export default function HeroSection({ sectionRef }) {
   return (
     <section
       id="hero"
-      className="section-reveal relative min-h-[calc(100vh-2rem)] flex flex-col justify-center max-w-[1280px] mx-auto pt-22 pb-10 px-4 sm:pt-24 sm:pb-12 sm:px-8 overflow-x-clip"
+      className="section-reveal relative min-h-[calc(100vh-4.75rem)] flex flex-col justify-center max-w-[80rem] mx-auto pt-0 pb-10 px-4 sm:pb-12 sm:px-8 overflow-x-clip"
       ref={sectionRef}
     >
       {/* Subtle ambient glow wash */}
       <div
-        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[min(1150px,100%)] h-[460px] bg-[radial-gradient(ellipse_at_72%_45%,rgba(124,110,255,0.2),transparent_56%),radial-gradient(ellipse_at_24%_38%,rgba(34,211,238,0.12),transparent_54%)] blur-3xl -z-10"
+        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[min(71.875rem,100%)] h-[28.75rem] bg-[radial-gradient(ellipse_at_72%_45%,rgba(124,110,255,0.2),transparent_56%),radial-gradient(ellipse_at_24%_38%,rgba(34,211,238,0.12),transparent_54%)] blur-3xl -z-10"
         aria-hidden="true"
       />
 
@@ -45,7 +45,7 @@ export default function HeroSection({ sectionRef }) {
           {DATA.personal.available && (
             <div className="inline-flex items-center gap-2.5 py-1.5 px-4 rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/[0.08] backdrop-blur-md text-[0.75rem] font-[var(--mono)] text-[var(--accent)] mb-6 tracking-[0.03em]">
               <span
-                className="w-[7px] h-[7px] rounded-full bg-[#22c55e] shadow-[0_0_8px_#22c55e]"
+                className="w-[0.4375rem] h-[0.4375rem] rounded-full bg-[#22c55e] shadow-[0_0_0.5rem_#22c55e]"
                 style={{ animation: "pulseDot 2s infinite" }}
               />
               Available for opportunities
@@ -60,7 +60,7 @@ export default function HeroSection({ sectionRef }) {
 
           <div className="flex items-center gap-3.5 mb-6">
             <span
-              className="hero-chrome-dash w-9 h-[3px] rounded-full shrink-0"
+              className="hero-chrome-dash w-9 h-[0.1875rem] rounded-full shrink-0"
               aria-hidden="true"
             />
             <p className="font-[var(--font-heading)] text-[1.02rem] sm:text-[1.24rem] font-extrabold tracking-[0.05em] uppercase m-0">
@@ -70,7 +70,7 @@ export default function HeroSection({ sectionRef }) {
             </p>
           </div>
 
-          <p className="text-[0.96rem] sm:text-[1.04rem] text-[var(--text-2)] max-w-[540px] leading-[1.82] mb-6">
+          <p className="text-[0.96rem] sm:text-[1.04rem] text-[var(--text-2)] max-w-[33.75rem] leading-[1.82] mb-6">
             {DATA.personal.tagline}
           </p>
 
@@ -92,7 +92,7 @@ export default function HeroSection({ sectionRef }) {
             <a
               href="#projects"
               onClick={handleProjectsClick}
-              className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-lg font-semibold text-[0.86rem] font-[var(--mono)] bg-gradient-to-r from-[var(--accent)] to-[#9b5cff] text-white shadow-[0_0_24px_var(--accent-glow)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(124,110,255,0.48)]"
+              className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-lg font-semibold text-[0.86rem] font-[var(--mono)] bg-gradient-to-r from-[var(--accent)] to-[#9b5cff] text-white shadow-[0_0_1.5rem_var(--accent-glow)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_2.25rem_rgba(124,110,255,0.48)]"
             >
               <LayoutGrid size={16} /> View Projects
             </a>
@@ -127,7 +127,7 @@ export default function HeroSection({ sectionRef }) {
 
       {/* Bottom Summary Strip */}
       <div
-        className="hero-summary-html mt-8 bg-[var(--card)]/85 border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] rounded-r-2xl p-5 sm:py-5 sm:px-7 text-[0.86rem] sm:text-[0.9rem] leading-[1.82] text-[var(--text-2)] backdrop-blur-md"
+        className="hero-summary-html mt-8 bg-[var(--card)]/85 border border-[var(--border)] border-l-[0.1875rem] border-l-[var(--accent)] rounded-r-2xl p-5 sm:py-5 sm:px-7 text-[0.86rem] sm:text-[0.9rem] leading-[1.82] text-[var(--text-2)] backdrop-blur-md"
         dangerouslySetInnerHTML={{ __html: `<p>${DATA.personal.summary}</p>` }}
       />
     </section>

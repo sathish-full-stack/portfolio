@@ -16,7 +16,7 @@ export default function SectionHeading({
         >
           {createElement(icon, {
             className:
-              "text-[var(--accent)] w-5 h-5 sm:w-6 sm:h-6 drop-shadow-[0_0_8px_var(--accent-glow)]",
+              "text-[var(--accent)] w-5 h-5 sm:w-6 sm:h-6 drop-shadow-[0_0_0.5rem_var(--accent-glow)]",
           })}
         </span>
 

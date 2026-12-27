@@ -41,18 +41,18 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
   }, []);
 
   const ctrlBtn =
-    "w-9 h-9 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--text)] flex items-center justify-center backdrop-blur-md transition-all duration-300 cursor-pointer text-xs font-[var(--mono)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_0_12px_rgba(124,110,255,0.3)]";
+    "w-9 h-9 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--text)] flex items-center justify-center backdrop-blur-md transition-all duration-300 cursor-pointer text-xs font-[var(--mono)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_0_0.75rem_rgba(124,110,255,0.3)]";
 
   return (
     <header
       id="site-header"
       className={`fixed top-0 left-0 w-full z-[1000] transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#07050f]/88 light:bg-[#faf9ff]/92 backdrop-blur-lg border-b border-[var(--border)] shadow-[0_10px_30px_rgba(0,0,0,0.3)]"
+        isScrolled || menuOpen
+          ? "bg-[#07050f]/92 light:bg-[#faf9ff]/95 backdrop-blur-xl border-b border-[var(--border)] shadow-[0_0.625rem_1.875rem_rgba(0,0,0,0.3)]"
           : ""
       }`}
     >
-      <nav className="max-w-[1280px] mx-auto px-8 py-5 flex items-center justify-between">
+      <nav className="max-w-[80rem] mx-auto px-8 py-5 flex items-center justify-between">
         <div className="font-[var(--mono)] font-extrabold text-[1.35rem] text-[var(--accent)] tracking-[-0.04em] flex items-center">
           SATHISH
         </div>
@@ -113,8 +113,8 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
       </nav>
 
       <ul
-        className={`md:hidden list-none flex-col bg-[var(--card)] border-t border-[var(--border)] overflow-hidden transition-all duration-300 ${
-          menuOpen ? "flex max-h-[400px] py-2" : "hidden max-h-0 py-0"
+        className={`md:hidden list-none flex-col bg-[#07050f]/96 light:bg-[#faf9ff]/96 backdrop-blur-xl border-t border-[var(--border)] shadow-[0_1.125rem_2.5rem_rgba(0,0,0,0.45)] overflow-hidden transition-all duration-300 ${
+          menuOpen ? "flex max-h-[25rem] py-2" : "hidden max-h-0 py-0"
         }`}
         aria-hidden={!menuOpen}
       >

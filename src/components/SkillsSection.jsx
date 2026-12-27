@@ -39,7 +39,7 @@ export default function SkillsSection({ sectionRef }) {
   return (
     <section
       id="skills"
-      className="section-reveal max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8"
+      className="section-reveal max-w-[80rem] mx-auto py-10 px-4 sm:py-14 sm:px-8"
       ref={sectionRef}
     >
       <SectionHeading
@@ -61,9 +61,9 @@ export default function SkillsSection({ sectionRef }) {
               <button
                 key={cat.key}
                 type="button"
-                className={`inline-flex items-center shrink-0 whitespace-nowrap gap-2 py-2 px-3.5 md:py-2 md:px-4 rounded-full border font-[var(--mono)] text-[0.72rem] md:text-[0.78rem] font-semibold tracking-[0.01em] backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-[3px] ${
+                className={`inline-flex items-center shrink-0 whitespace-nowrap gap-2 py-2 px-3.5 md:py-2 md:px-4 rounded-full border font-[var(--mono)] text-[0.72rem] md:text-[0.78rem] font-semibold tracking-[0.01em] backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-[0.1875rem] ${
                   isActive
-                    ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--btn-fg)] shadow-[0_0_22px_var(--accent-glow)]"
+                    ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--btn-fg)] shadow-[0_0_1.375rem_var(--accent-glow)]"
                     : "bg-[var(--glass)] border-[var(--border)] text-[var(--text-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5"
                 }`}
                 aria-pressed={isActive}

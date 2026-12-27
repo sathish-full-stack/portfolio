@@ -32,7 +32,7 @@ function buildRoadLayout(count) {
     ];
     return {
       vbH: 320,
-      wrapperPb: "min-[1150px]:pb-16",
+      wrapperPb: "min-[71.875rem]:pb-16",
       roadPoints,
       pins: [
         {
@@ -60,7 +60,7 @@ function buildRoadLayout(count) {
     ];
     return {
       vbH: 390,
-      wrapperPb: "min-[1150px]:pb-24",
+      wrapperPb: "min-[71.875rem]:pb-24",
       roadPoints,
       pins: [
         // idx 0 = oldest
@@ -102,7 +102,7 @@ function buildRoadLayout(count) {
     ];
     return {
       vbH: 440,
-      wrapperPb: "min-[1150px]:pb-[11rem]",
+      wrapperPb: "min-[71.875rem]:pb-[11rem]",
       roadPoints,
       pins: [
         {
@@ -231,7 +231,7 @@ function buildRoadLayout(count) {
     };
   }
 
-  return { vbH, wrapperPb: "min-[1150px]:pb-8", roadPoints, pins };
+  return { vbH, wrapperPb: "min-[71.875rem]:pb-8", roadPoints, pins };
 }
 
 // Sample a smooth Catmull-Rom spline and extrude perspective-tapered neon highway geometry
@@ -412,7 +412,7 @@ function TeardropPinSvg({ startYear, endYear, gradId, isActive }) {
         x="58"
         y="53"
         textAnchor="middle"
-        className="font-[var(--font-heading)] text-[21px] font-extrabold fill-white tracking-[-0.02em]"
+        className="font-[var(--font-heading)] text-[1.3125rem] font-extrabold fill-white tracking-[-0.02em]"
       >
         {startYear}
       </text>
@@ -420,7 +420,7 @@ function TeardropPinSvg({ startYear, endYear, gradId, isActive }) {
         x="58"
         y="74"
         textAnchor="middle"
-        className="font-[var(--mono)] text-[13.5px] font-bold fill-white/90"
+        className="font-[var(--mono)] text-[0.84375rem] font-bold fill-white/90"
       >
         – {endYear}
       </text>
@@ -476,7 +476,7 @@ export default function ExperienceSection({ sectionRef }) {
   return (
     <section
       id="experience"
-      className="section-reveal relative max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8"
+      className="section-reveal relative max-w-[80rem] mx-auto py-10 px-4 sm:py-14 sm:px-8"
       ref={sectionRef}
       onKeyDown={handleKeyDown}
     >
@@ -487,9 +487,9 @@ export default function ExperienceSection({ sectionRef }) {
         className="mb-6"
       />
 
-      <div className={`relative max-w-[1180px] mx-auto ${layout.wrapperPb}`}>
+      <div className={`relative max-w-[73.75rem] mx-auto ${layout.wrapperPb}`}>
         <div
-          className="road-scene relative w-full mt-6 min-[861px]:mt-0 overflow-visible z-[1]"
+          className="road-scene relative w-full mt-6 min-[53.8125rem]:mt-0 overflow-visible z-[1]"
           style={{ aspectRatio: `${VB_W} / ${layout.vbH}` }}
           role="tablist"
           aria-label="Work experience timeline"
@@ -678,7 +678,7 @@ export default function ExperienceSection({ sectionRef }) {
                 aria-selected={isActive}
                 aria-controls={`road-popover-${idx}`}
                 className={`road-tone-${idx % 3} absolute origin-bottom inline-flex items-start bg-transparent border-0 p-0 cursor-pointer outline-none transition-all duration-300 ${isActive
-                  ? "opacity-100 z-[4] [transform:translate(-50%,-8px)_scale(calc(var(--pin-scale,1)*1.06))] drop-shadow-[0_12px_24px_var(--pin-glow)]"
+                  ? "opacity-100 z-[4] [transform:translate(-50%,-0.5rem)_scale(calc(var(--pin-scale,1)*1.06))] drop-shadow-[0_0.75rem_1.5rem_var(--pin-glow)]"
                   : "opacity-75 hover:opacity-95 focus-visible:opacity-95 z-[2] [transform:translate(-50%,0)_scale(var(--pin-scale,1))]"
                   }`}
                 style={{
@@ -688,7 +688,7 @@ export default function ExperienceSection({ sectionRef }) {
                 }}
                 onClick={() => setActiveIdx((curr) => (curr === idx ? null : idx))}
               >
-                <span className="block shrink-0 w-[58px] h-[85px] min-[521px]:w-[68px] min-[521px]:h-[100px] min-[769px]:w-[84px] min-[769px]:h-[123px] min-[981px]:w-[104px] min-[981px]:h-[152px]">
+                <span className="block shrink-0 w-[3.625rem] h-[5.3125rem] min-[32.5625rem]:w-[4.25rem] min-[32.5625rem]:h-[6.25rem] min-[48.0625rem]:w-[5.25rem] min-[48.0625rem]:h-[7.6875rem] min-[61.3125rem]:w-[6.5rem] min-[61.3125rem]:h-[9.5rem]">
                   <TeardropPinSvg
                     startYear={range.startYear}
                     endYear={range.endYear}
@@ -698,16 +698,16 @@ export default function ExperienceSection({ sectionRef }) {
                 </span>
 
                 <span
-                  className={`hidden min-[521px]:flex flex-col gap-0.5 pointer-events-none absolute top-2.5 min-[769px]:top-[26px] w-[112px] min-[769px]:w-[145px] min-[981px]:w-[196px] ${cfg.labelSide === "left"
-                    ? "right-[calc(100%+14px)] text-right items-end"
-                    : "left-[calc(100%+14px)] text-left items-start"
+                  className={`hidden min-[32.5625rem]:flex flex-col gap-0.5 pointer-events-none absolute top-2.5 min-[48.0625rem]:top-[1.625rem] w-[7rem] min-[48.0625rem]:w-[9.0625rem] min-[61.3125rem]:w-[12.25rem] ${cfg.labelSide === "left"
+                    ? "right-[calc(100%+0.875rem)] text-right items-end"
+                    : "left-[calc(100%+0.875rem)] text-left items-start"
                     } ${isActive ? "opacity-0" : "opacity-100"}`}
                 >
-                  <span className="font-[var(--font-heading)] text-[0.72rem] min-[769px]:text-[0.95rem] font-extrabold text-[var(--pin-accent)] leading-[1.25]">
+                  <span className="font-[var(--font-heading)] text-[0.72rem] min-[48.0625rem]:text-[0.95rem] font-extrabold text-[var(--pin-accent)] leading-[1.25]">
                     {exp.company}
                   </span>
                   <span
-                    className={`hidden min-[769px]:block text-[0.78rem] font-medium leading-[1.38] ${isActive ? "text-[var(--text)]" : "text-[var(--text-2)]"
+                    className={`hidden min-[48.0625rem]:block text-[0.78rem] font-medium leading-[1.38] ${isActive ? "text-[var(--text)]" : "text-[var(--text-2)]"
                       }`}
                   >
                     {exp.role}
@@ -725,19 +725,19 @@ export default function ExperienceSection({ sectionRef }) {
             id={`road-popover-${safeActiveIdx}`}
             role="tabpanel"
             aria-labelledby={`road-tab-${safeActiveIdx}`}
-            className={`road-popover-anim road-popover-pos road-tone-${safeActiveIdx % 3} relative mt-3.5 w-full h-[30rem] min-[1150px]:mt-0 min-[1150px]:absolute min-[1150px]:w-[min(410px,37.5%)] min-[1150px]:h-[22rem] flex flex-col bg-[var(--card)] border-[1.5px] border-[var(--pin-c1)] rounded-2xl overflow-visible z-[8] shadow-[0_20px_50px_rgba(0,0,0,0.42),0_0_24px_var(--pin-glow)] light:shadow-[0_18px_42px_rgba(30,41,59,0.16),0_0_20px_var(--pin-glow)] backdrop-blur-md`}
+            className={`road-popover-anim road-popover-pos road-tone-${safeActiveIdx % 3} relative mt-3.5 w-full h-[30rem] min-[71.875rem]:mt-0 min-[71.875rem]:absolute min-[71.875rem]:w-[min(25.625rem,37.5%)] min-[71.875rem]:h-[22rem] flex flex-col bg-[var(--card)] border-[0.09375rem] border-[var(--pin-c1)] rounded-2xl overflow-visible z-[8] shadow-[0_1.25rem_3.125rem_rgba(0,0,0,0.42),0_0_1.5rem_var(--pin-glow)] light:shadow-[0_1.125rem_2.625rem_rgba(30,41,59,0.16),0_0_1.25rem_var(--pin-glow)] backdrop-blur-md`}
             style={{
               ...activeCfg.popVars,
               animation: "roadPopoverIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both",
             }}
           >
             <span
-              className={`road-popover-arrow hidden min-[1150px]:block ${activeCfg.arrowDir}`}
+              className={`road-popover-arrow hidden min-[71.875rem]:block ${activeCfg.arrowDir}`}
               style={activeCfg.arrowStyle}
               aria-hidden="true"
             />
 
-            <div className="flex items-center justify-between gap-2 py-2.5 px-4 rounded-t-[14.5px] bg-gradient-to-br from-[var(--pin-c1)] to-[var(--pin-c2)] text-white shrink-0">
+            <div className="flex items-center justify-between gap-2 py-2.5 px-4 rounded-t-[0.90625rem] bg-gradient-to-br from-[var(--pin-c1)] to-[var(--pin-c2)] text-white shrink-0">
               <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <span className="font-[var(--mono)] text-[0.72rem] font-bold">
                   {activeExp.company}

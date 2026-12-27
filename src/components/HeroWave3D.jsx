@@ -211,8 +211,8 @@ export default function HeroWave3D() {
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
-      renderer.domElement.style.width = `${w}px`;
-      renderer.domElement.style.height = `${h}px`;
+      renderer.domElement.style.width = `${w / 16}rem`;
+      renderer.domElement.style.height = `${h / 16}rem`;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     };

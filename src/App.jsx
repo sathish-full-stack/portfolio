@@ -32,7 +32,7 @@ function ScrollProgress() {
   }, []);
   return (
     <div
-      className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] z-[2000] transition-[width] duration-100 ease-linear shadow-[0_0_10px_var(--accent)]"
+      className="fixed top-0 left-0 h-[0.1875rem] bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] z-[2000] transition-[width] duration-100 ease-linear shadow-[0_0_0.625rem_var(--accent)]"
       style={{ width: `${pct}%` }}
       aria-hidden="true"
     />
@@ -100,7 +100,7 @@ export default function App() {
         activeSection={activeSection}
       />
 
-      <main>
+      <main className="pt-[4.75rem]">
         <HeroSection sectionRef={heroRef} />
         <SkillsSection sectionRef={skillsRef} />
         <ExperienceSection sectionRef={expRef} />

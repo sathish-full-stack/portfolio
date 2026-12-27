@@ -471,8 +471,8 @@ export default function HeroLaptop3D() {
       const w = container.clientWidth || 460;
       const h = container.clientHeight || 380;
       renderer.setSize(w, h, false);
-      renderer.domElement.style.width = `${w}px`;
-      renderer.domElement.style.height = `${h}px`;
+      renderer.domElement.style.width = `${w / 16}rem`;
+      renderer.domElement.style.height = `${h / 16}rem`;
       camera.aspect = w / h;
       camera.position.z = w < 380 ? 9.6 : w < 480 ? 8.4 : 7.6;
       camera.updateProjectionMatrix();
@@ -585,10 +585,10 @@ export default function HeroLaptop3D() {
   if (webglFailed) {
     return (
       <div
-        className="relative w-full h-[320px] sm:h-[380px] flex items-center justify-center"
+        className="relative w-full h-[20rem] sm:h-[23.75rem] flex items-center justify-center"
         aria-hidden="true"
       >
-        <div className="w-64 h-40 rounded-xl border border-[var(--accent)]/50 bg-[var(--card)] shadow-[0_20px_40px_var(--accent-glow)] flex items-center justify-center font-[var(--mono)] text-[var(--accent)]">
+        <div className="w-64 h-40 rounded-xl border border-[var(--accent)]/50 bg-[var(--card)] shadow-[0_1.25rem_2.5rem_var(--accent-glow)] flex items-center justify-center font-[var(--mono)] text-[var(--accent)]">
           {"<Sathish P />"}
         </div>
       </div>
@@ -596,7 +596,7 @@ export default function HeroLaptop3D() {
   }
 
   return (
-    <div className="relative w-full h-[320px] sm:h-[390px] lg:h-[430px] select-none">
+    <div className="relative w-full h-[20rem] sm:h-[24.375rem] lg:h-[26.875rem] select-none">
       <div
         ref={mountRef}
         className="w-full h-full [&_canvas]:block"

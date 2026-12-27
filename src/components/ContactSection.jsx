@@ -167,13 +167,13 @@ export default function ContactSection({ sectionRef }) {
   return (
     <section
       id="contact"
-      className="section-reveal relative max-w-[1280px] mx-auto py-14 px-4 sm:py-20 sm:px-8 overflow-x-clip"
+      className="section-reveal relative max-w-[80rem] mx-auto py-14 px-4 sm:py-20 sm:px-8 overflow-x-clip"
       ref={sectionRef}
     >
       {/* Centered spotlight ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[min(920px,100%)] h-[460px] bg-[radial-gradient(ellipse_at_50%_28%,rgba(124,110,255,0.22),transparent_60%),radial-gradient(ellipse_at_50%_75%,rgba(34,211,238,0.12),transparent_62%)] blur-3xl -z-10"
+        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[min(57.5rem,100%)] h-[28.75rem] bg-[radial-gradient(ellipse_at_50%_28%,rgba(124,110,255,0.22),transparent_60%),radial-gradient(ellipse_at_50%_75%,rgba(34,211,238,0.12),transparent_62%)] blur-3xl -z-10"
       />
 
       <SectionHeading
@@ -202,7 +202,7 @@ export default function ContactSection({ sectionRef }) {
               }}
               className={`reveal-card group inline-flex items-center gap-2.5 py-2.5 px-4 sm:px-5 rounded-full border border-[var(--border)] bg-[var(--glass)] backdrop-blur-md font-[var(--mono)] text-[0.78rem] text-[var(--text)] transition-all duration-300 ${
                 isLink
-                  ? "hover:-translate-y-0.5 hover:border-[var(--ch-accent)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.22),0_0_18px_var(--ch-tint)] cursor-pointer"
+                  ? "hover:-translate-y-0.5 hover:border-[var(--ch-accent)] hover:shadow-[0_0.625rem_1.5rem_rgba(0,0,0,0.22),0_0_1.125rem_var(--ch-tint)] cursor-pointer"
                   : "text-[var(--text-2)]"
               }`}
             >
@@ -212,7 +212,7 @@ export default function ContactSection({ sectionRef }) {
               >
                 <IconComp
                   size={13}
-                  className="w-[13px] h-[13px]"
+                  className="w-[0.8125rem] h-[0.8125rem]"
                   style={{ color: "var(--ch-accent)" }}
                 />
               </span>
@@ -233,7 +233,7 @@ export default function ContactSection({ sectionRef }) {
         id="contact-form"
         noValidate
         onSubmit={handleSubmit}
-        className="relative max-w-[780px] mx-auto overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--card)]/85 backdrop-blur-xl shadow-[0_28px_72px_rgba(0,0,0,0.34)]"
+        className="relative max-w-[48.75rem] mx-auto overflow-hidden rounded-[1.25rem] border border-[var(--border)] bg-[var(--card)]/85 backdrop-blur-xl shadow-[0_1.75rem_4.5rem_rgba(0,0,0,0.34)]"
       >
         {/* Top Window Chrome */}
         <div className="flex items-center justify-between gap-3 px-5 sm:px-7 py-3.5 border-b border-[var(--border)] bg-[var(--bg2)]/65">
@@ -329,14 +329,14 @@ export default function ContactSection({ sectionRef }) {
               required
               value={form.message}
               onChange={handleChange}
-              className={`${lineInputCls} resize-y min-h-[116px]`}
+              className={`${lineInputCls} resize-y min-h-[7.25rem]`}
             />
           </div>
 
           {/* Action Footer */}
           <div
             ref={actionsRef}
-            className="relative flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-3 min-h-[58px]"
+            className="relative flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-3 min-h-[3.625rem]"
           >
             {status && (
               <span
@@ -359,11 +359,11 @@ export default function ContactSection({ sectionRef }) {
                 }
               }}
               style={{
-                transform: `translate3d(${dodge.x}px, ${dodge.y}px, 0)`,
+                transform: `translate3d(${dodge.x / 16}rem, ${dodge.y / 16}rem, 0)`,
               }}
-              className={`group/btn relative z-10 sm:ml-auto inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-full font-semibold text-[0.86rem] font-[var(--mono)] tracking-[0.02em] bg-gradient-to-r from-[var(--accent)] via-[#8b5cf6] to-[#22d3ee] text-white shadow-[0_0_26px_var(--accent-glow)] transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+              className={`group/btn relative z-10 sm:ml-auto inline-flex items-center justify-center gap-2.5 py-3.5 px-7 rounded-full font-semibold text-[0.86rem] font-[var(--mono)] tracking-[0.02em] bg-gradient-to-r from-[var(--accent)] via-[#8b5cf6] to-[#22d3ee] text-white shadow-[0_0_1.625rem_var(--accent-glow)] transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                 isComplete
-                  ? "cursor-pointer hover:shadow-[0_0_38px_rgba(124,110,255,0.52)]"
+                  ? "cursor-pointer hover:shadow-[0_0_2.375rem_rgba(124,110,255,0.52)]"
                   : "cursor-not-allowed opacity-90"
               }`}
             >
