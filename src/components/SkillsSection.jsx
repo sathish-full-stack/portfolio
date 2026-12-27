@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Code2 } from "lucide-react";
 import { DATA } from "../data";
 import SkillSphere from "./SkillSphere";
+import SectionHeading from "./SectionHeading";
 
 export default function SkillsSection({ sectionRef }) {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -41,10 +42,12 @@ export default function SkillsSection({ sectionRef }) {
       className="section-reveal max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8"
       ref={sectionRef}
     >
-      <h2 className="flex items-center gap-3.5 text-[1.85rem] md:text-[2.3rem] tracking-[-0.02em] font-[var(--font-heading)] font-bold">
-        <Code2 className="text-[var(--accent)] w-8 h-8 shrink-0 drop-shadow-[0_0_6px_var(--accent-glow)]" />
-        Technical Expertise
-      </h2>
+      <SectionHeading
+        icon={Code2}
+        title="Technical"
+        accent="Expertise"
+        className="mb-2"
+      />
 
       <div className="flex flex-col items-center gap-6 mt-9 w-full max-w-full">
         <div

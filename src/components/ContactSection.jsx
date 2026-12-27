@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { DATA } from "../data";
+import SectionHeading from "./SectionHeading";
 import {
   Send,
   Mail,
@@ -175,10 +176,12 @@ export default function ContactSection({ sectionRef }) {
         className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[min(920px,100%)] h-[460px] bg-[radial-gradient(ellipse_at_50%_28%,rgba(124,110,255,0.22),transparent_60%),radial-gradient(ellipse_at_50%_75%,rgba(34,211,238,0.12),transparent_62%)] blur-3xl -z-10"
       />
 
-      <h2 className="flex items-center gap-3.5 text-[1.85rem] md:text-[2.3rem] tracking-[-0.02em] font-[var(--font-heading)] font-bold mb-10">
-        <Send className="text-[var(--accent)] w-8 h-8 shrink-0 drop-shadow-[0_0_6px_var(--accent-glow)]" />
-        Get In Touch
-      </h2>
+      <SectionHeading
+        icon={Send}
+        title="Get In"
+        accent="Touch"
+        className="mb-10"
+      />
 
       {/* Floating Inline Channel Dock */}
       <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 sm:mb-12">

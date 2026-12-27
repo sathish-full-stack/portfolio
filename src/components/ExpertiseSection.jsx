@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { DATA } from "../data";
 import * as Icons from "lucide-react";
 import { Award } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const CARDS = DATA.expertise;
 const TOTAL = CARDS.length;
@@ -373,10 +374,12 @@ export default function ExpertiseSection({ sectionRef }) {
       className="section-reveal relative max-w-[1280px] mx-auto py-10 px-4 sm:py-14 sm:px-8 overflow-x-clip"
       ref={sectionRef}
     >
-      <h2 className="flex items-center gap-3.5 text-[1.85rem] md:text-[2.3rem] tracking-[-0.02em] font-[var(--font-heading)] font-bold mb-10">
-        <Award className="text-[var(--accent)] w-8 h-8 shrink-0 drop-shadow-[0_0_6px_var(--accent-glow)]" />
-        Core Expertise
-      </h2>
+      <SectionHeading
+        icon={Award}
+        title="Core"
+        accent="Expertise"
+        className="mb-10"
+      />
 
       <div className="relative">
         {/* Subtle glowing orbital backdrop visible only while cards spin in front */}

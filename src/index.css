@@ -543,6 +543,236 @@
   animation: expertiseCardLand 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* 3D layered section headings — adapts to dark & light themes */
+.heading-3d-wrap {
+  perspective: 900px;
+}
+
+.heading-3d-badge {
+  transform: perspective(420px) rotateX(12deg) rotateY(-18deg);
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg,
+      color-mix(in srgb, var(--accent) 28%, var(--card)) 0%,
+      var(--card) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow:
+    -1px 1px 0 color-mix(in srgb, var(--accent) 45%, #120c2c),
+    -2px 2px 0 color-mix(in srgb, var(--accent) 34%, #120c2c),
+    -3px 3px 0 color-mix(in srgb, var(--accent) 24%, #0a071a),
+    -4px 4px 0 color-mix(in srgb, var(--accent) 16%, #0a071a),
+    0 14px 28px rgba(0, 0, 0, 0.42),
+    0 0 22px var(--accent-glow);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+[data-theme="light"] .heading-3d-badge {
+  box-shadow:
+    -1px 1px 0 color-mix(in srgb, var(--accent) 36%, #ffffff),
+    -2px 2px 0 color-mix(in srgb, var(--accent) 26%, #e2d9ff),
+    -3px 3px 0 color-mix(in srgb, var(--accent) 18%, #d6cbfc),
+    -4px 4px 0 color-mix(in srgb, var(--accent) 12%, #c9bdf8),
+    0 12px 22px rgba(91, 33, 182, 0.18),
+    0 0 18px var(--accent-glow);
+}
+
+.heading-3d-wrap:hover .heading-3d-badge {
+  transform: perspective(420px) rotateX(0deg) rotateY(0deg) translateY(-2px);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--accent) 42%, #120c2c),
+    0 4px 0 color-mix(in srgb, var(--accent) 24%, #0a071a),
+    0 18px 34px rgba(0, 0, 0, 0.48),
+    0 0 30px var(--accent-glow);
+}
+
+[data-theme="light"] .heading-3d-wrap:hover .heading-3d-badge {
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--accent) 30%, #e2d9ff),
+    0 4px 0 color-mix(in srgb, var(--accent) 18%, #d6cbfc),
+    0 14px 26px rgba(91, 33, 182, 0.22),
+    0 0 24px var(--accent-glow);
+}
+
+.heading-3d-text {
+  color: var(--text);
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--accent) 42%, #1a1240),
+    0 2px 0 color-mix(in srgb, var(--accent) 32%, #150e33),
+    0 3px 0 color-mix(in srgb, var(--accent) 22%, #100a28),
+    0 4px 0 color-mix(in srgb, var(--accent) 14%, #0b071c),
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    0 0 24px var(--accent-glow);
+}
+
+[data-theme="light"] .heading-3d-text {
+  text-shadow:
+    0 1px 0 rgba(91, 33, 182, 0.22),
+    0 2px 0 rgba(91, 33, 182, 0.16),
+    0 3px 0 rgba(91, 33, 182, 0.11),
+    0 6px 14px rgba(91, 33, 182, 0.16);
+}
+
+.heading-3d-shelf {
+  height: 6px;
+  transform: perspective(360px) rotateX(62deg);
+  transform-origin: center top;
+  background: linear-gradient(90deg,
+      var(--accent) 0%,
+      var(--accent2) 26%,
+      color-mix(in srgb, var(--border) 70%, transparent) 55%,
+      transparent 100%);
+  box-shadow: 0 6px 18px var(--accent-glow);
+  opacity: 0.8;
+}
+
+/* Bold, matching 3D glossy bevel style for Hero Name & Role */
+.hero-chrome-name {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-chrome-name::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #2e1f6e;
+  -webkit-text-stroke: 0.055em color-mix(in srgb, var(--accent) 85%, #a78bfa);
+  paint-order: stroke fill;
+  text-shadow:
+    -1px 1px 0 #5b48c7,
+    -2px 2px 0 #4a37ad,
+    -3px 3px 0 #3a2990,
+    -4px 4px 0 #2d1e73,
+    -5px 5px 0 #211557,
+    -6px 6px 0 #170e3e,
+    -7px 7px 0 #0f092b,
+    -10px 14px 24px rgba(0, 0, 0, 0.65),
+    0 0 34px var(--accent-glow);
+}
+
+[data-theme="light"] .hero-chrome-name::before {
+  color: #4c1d95;
+  -webkit-text-stroke: 0.055em #7c3aed;
+  text-shadow:
+    -1px 1px 0 #6d28d9,
+    -2px 2px 0 #5b21b6,
+    -3px 3px 0 #4c1d95,
+    -4px 4px 0 #3b0764,
+    -5px 5px 0 #2e1065,
+    -8px 12px 20px rgba(76, 29, 149, 0.28);
+}
+
+.hero-chrome-name-face {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f3f0ff 36%,
+    #c4b5fd 52%,
+    #ede9fe 74%,
+    #22d3ee 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hero-chrome-name-face {
+  background: linear-gradient(
+    180deg,
+    #ede9fe 0%,
+    #7c3aed 42%,
+    #4c1d95 54%,
+    #5b21b6 78%,
+    #22d3ee 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-chrome-name:hover {
+  transform: translate(2px, -3px);
+}
+
+.hero-chrome-role {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-chrome-role::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #164e63;
+  -webkit-text-stroke: 0.08em color-mix(in srgb, #22d3ee 80%, var(--accent));
+  paint-order: stroke fill;
+  text-shadow:
+    -1px 1px 0 #0e7490,
+    -2px 2px 0 #312e81,
+    -3px 3px 0 #1e1b4b,
+    -4px 4px 0 #0f0a2b,
+    -6px 8px 16px rgba(0, 0, 0, 0.6),
+    0 0 22px rgba(34, 211, 238, 0.38);
+}
+
+[data-theme="light"] .hero-chrome-role::before {
+  color: #312e81;
+  -webkit-text-stroke: 0.08em #5b21b6;
+  text-shadow:
+    -1px 1px 0 #4c1d95,
+    -2px 2px 0 #3b0764,
+    -3px 3px 0 #2e1065,
+    -5px 7px 14px rgba(76, 29, 149, 0.24);
+}
+
+.hero-chrome-role-face {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ecfeff 0%,
+    #a5f3fc 34%,
+    #22d3ee 52%,
+    #a78bfa 78%,
+    #ede9fe 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hero-chrome-role-face {
+  background: linear-gradient(
+    180deg,
+    #cffafe 0%,
+    #0891b2 44%,
+    #5b21b6 62%,
+    #4c1d95 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-chrome-role:hover {
+  transform: translate(1px, -2px);
+}
+
+.hero-chrome-dash {
+  background: linear-gradient(90deg, var(--accent) 0%, #22d3ee 100%);
+  box-shadow:
+    -1px 2px 0 #2e1f6e,
+    -2px 3px 0 #170e3e,
+    0 0 12px var(--accent-glow);
+}
+
 @media (hover: none) or (pointer: coarse) {
   #glow-effect {
     display: none !important;

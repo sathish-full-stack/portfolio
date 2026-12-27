@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { DATA } from "../data";
 import IceCoreCanvas from "./IceCoreCanvas";
+import SectionHeading from "./SectionHeading";
 import { Folders, CheckCircle2, Cpu } from "lucide-react";
 
 const PROJECTS = DATA.projects;
@@ -46,10 +47,12 @@ export default function ProjectsSection({ sectionRef }) {
       ref={sectionRef}
       onKeyDown={handleKeyDown}
     >
-      <h2 className="flex items-center gap-3.5 text-[1.85rem] md:text-[2.3rem] tracking-[-0.02em] font-[var(--font-heading)] font-bold mb-9">
-        <Folders className="text-[var(--accent)] w-8 h-8 shrink-0 drop-shadow-[0_0_6px_var(--accent-glow)]" />
-        Featured Projects
-      </h2>
+      <SectionHeading
+        icon={Folders}
+        title="Featured"
+        accent="Projects"
+        className="mb-9"
+      />
 
       <div className="max-w-[1180px] mx-auto grid grid-cols-1 min-[961px]:grid-cols-[minmax(300px,0.82fr)_minmax(0,1.18fr)] gap-8 min-[961px]:gap-12 items-center">
         {/* Left Column: 3D Floating Project Layers Stack */}

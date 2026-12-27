@@ -52,17 +52,21 @@ export default function HeroSection({ sectionRef }) {
             </div>
           )}
 
-          <h1 className="text-[clamp(2.8rem,8.5vw,4rem)] md:text-[4.4rem] xl:text-[5.2rem] leading-[1.02] tracking-[-0.045em] font-[var(--font-heading)] font-bold mb-4">
-            <span className="shimmer-text">{DATA.personal.name}</span>
+          <h1 className="text-[clamp(2.8rem,8.5vw,4rem)] md:text-[4.4rem] xl:text-[5.2rem] leading-[1.06] font-[var(--font-heading)] font-extrabold mb-6">
+            <span className="hero-chrome-name" data-text={DATA.personal.name}>
+              <span className="hero-chrome-name-face">{DATA.personal.name}</span>
+            </span>
           </h1>
 
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-3.5 mb-6">
             <span
-              className="w-8 h-[2px] rounded-full bg-gradient-to-r from-[var(--accent)] to-[#22d3ee]"
+              className="hero-chrome-dash w-9 h-[3px] rounded-full shrink-0"
               aria-hidden="true"
             />
-            <p className="font-[var(--mono)] text-[0.98rem] sm:text-[1.1rem] text-[var(--accent)] tracking-[0.04em] m-0">
-              {DATA.personal.role}
+            <p className="font-[var(--font-heading)] text-[1.02rem] sm:text-[1.24rem] font-extrabold tracking-[0.05em] uppercase m-0">
+              <span className="hero-chrome-role" data-text={DATA.personal.role}>
+                <span className="hero-chrome-role-face">{DATA.personal.role}</span>
+              </span>
             </p>
           </div>
 
